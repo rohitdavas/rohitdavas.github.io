@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Rohit Kumar",
-    "title": "An AI Engineer",
+    "title": "An AI Engineer | Production Focused",
     "images": {
       "front": "/images/rohit-work-compressed.jpg",
       "back": "/images/coder.png"
@@ -11,8 +11,8 @@
       "2-page": "/resume/Rohit_Kumar_Resume_2_page_18082024.pdf"
     },
     "about": [
-      "AI Engineer | Building Vision-Based Solutions for Markerless Motion Tracking",
-      "I’m an AI Engineer at a markerless motion tracking company, where I lead the development of cutting-edge, vision-based AI systems. I specialize in creating AI solutions end-to-end — from ideation to production deployment — often as a solo contributor managing the full pipeline. Checkout my works at https://captury.com/, where i am one of the core contributor. I'm always open to collaborating on innovative ideas and impactful business opportunities. Let’s build something meaningful with AI.",
+      "AI Engineer | Building Vision-Based Solutions for Markerless Motion Tracking | Production focused",
+      "I’m an AI Engineer at a markerless motion tracking company, where I lead the development of cutting-edge, vision-based AI systems. I specialize in creating AI solutions end-to-end — from ideation to production deployment — often as a solo contributor managing the full pipeline. All of my work is focused towards production and usage in Captury's Softwares. Checkout my works at https://captury.com/, where i am one of the core contributor. I'm always open to collaborating on innovative ideas and impactful business opportunities. Let’s build something meaningful with AI.",
       "My work philosophy centers on deep ownership: designing, developing, and deploying AI solutions from the ground up. I craft custom data generation and collection pipelines, architect algorithms, and rigorously track experiments to ensure robust performance — even in production environments with drift and real-world noise.",
       "Over the years, I’ve built and shipped multiple tracking systems from scratch, including hand tracking, instrument tracking, and full-body tracking. These systems are now in daily use by our clients, powering real-world applications.",
       "My technical toolkit includes a wide range of data strategies, with strong expertise in synthetic data generation using diffusion models, as well as 3D simulations powered by Blender.",
