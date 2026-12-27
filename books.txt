@@ -1,0 +1,32 @@
+# My books. One per line: Title | Author | stars (1-5) | date finished (YYYY-MM-DD)
+# Stars and date are optional. Add a new book at the TOP of its section.
+
+## Reading now
+After Dark | Haruki Murakami
+The Death of Ivan Ilych | Leo Tolstoy
+What's Going Right: A Powerful New Method for Optimizing Your Mental Health | Paul Conti
+Meditations | Marcus Aurelius
+What Are You Doing With Your Life? | Jiddu Krishnamurti
+Behave: The Biology of Humans at Our Best and Worst | Robert M. Sapolsky
+The Daily Stoic: 366 Meditations on Wisdom, Perseverance, and the Art of Living | Ryan Holiday
+
+## Read
+The Wind-Up Bird Chronicle | Haruki Murakami |  | 2026-12-14
+Men Without Women | Haruki Murakami | 4 | 2026-11-26
+Kokoro | Natsume Sōseki | 5 | 2026-10-13
+Don't Believe Everything You Think | Joseph Nguyen | 4 | 2026-10-13
+Norwegian Wood | Haruki Murakami | 5 | 2026-10-08
+Scion of Ikshvaku (Ram Chandra, #1) | Amish Tripathi |  | 2026-07-19
+Originals: How Non-Conformists Move the World | Adam M. Grant | 4 | 2023-01-31
+2 States: The Story of My Marriage | Chetan Bhagat | 4
+1984 | George Orwell
+South of the Border, West of the Sun | Haruki Murakami | 5
+Kafka on the Shore | Haruki Murakami | 5
+The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness | Morgan Housel
+The Art of Happiness | Dalai Lama XIV
+Zero to One: Notes on Startups, or How to Build the Future | Peter Thiel
+The Almanack of Naval Ravikant: A Guide to Wealth and Happiness | Eric Jorgenson | 5
+The Old Man and the Sea | Ernest Hemingway
+The Alchemist | Paulo Coelho | 5
+The Diary of a Young Girl | Anne Frank | 5
+Harry Potter and the Sorcerer's Stone (Harry Potter, #1) | J.K. Rowling | 5
