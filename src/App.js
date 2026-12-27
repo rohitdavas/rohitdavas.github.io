@@ -10,6 +10,16 @@ import Timeline from './pages/Timeline';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import AiBackground from './components/AiBackground';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
 
 // Wrapper component to track page views
 const RouteTracker = () => {
@@ -23,7 +33,7 @@ const RouteTracker = () => {
     });
   }, [location]);
 
-  return <AiBackground path={location.pathname} />;
+  return <AiBackground />;
 };
 
 function App() {
@@ -32,14 +42,14 @@ function App() {
     ReactGA.initialize('G-S0WE9752CD');
   }, []);
 
-  const { theme, toggleTheme } = useTheme();
+  const { theme, nextTheme, toggleTheme } = useTheme();
 
   return (
     <Router>
       <ThemeProvider theme={theme}>
         <RouteTracker /> {/* Page views and the AI background */}
         <GlobalStyles />
-        <Navbar toggleTheme={toggleTheme} />
+        <Navbar toggleTheme={toggleTheme} nextTheme={nextTheme} />
         <main>
           <Routes>
             <Route path="/" element={<Home />} />

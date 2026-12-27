@@ -1,25 +1,23 @@
-import { useState, useEffect } from 'react';
-import { lightTheme, darkTheme } from '../styles/theme';
+import { useState } from 'react';
+import { themes } from '../styles/theme';
+
+// Values saved by the earlier light/dark toggle.
+const older = { dark: 'current', light: 'chrono' };
 
 const useTheme = () => {
-  const [themeMode, setThemeMode] = useState('dark');
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      setThemeMode(savedTheme);
-    }
-  }, []);
+  const [id, setId] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return older[saved] || saved || 'current';
+  });
+  const index = Math.max(0, themes.findIndex(t => t.id === id));
+  const nextTheme = themes[(index + 1) % themes.length];
 
   const toggleTheme = () => {
-    const newTheme = themeMode === 'light' ? 'dark' : 'light';
-    setThemeMode(newTheme);
-    localStorage.setItem('theme', newTheme);
+    setId(nextTheme.id);
+    localStorage.setItem('theme', nextTheme.id);
   };
 
-  const theme = themeMode === 'light' ? lightTheme : darkTheme;
-
-  return { theme, toggleTheme };
+  return { theme: themes[index], nextTheme, toggleTheme };
 };
 
 export default useTheme;

@@ -1,7 +1,8 @@
 // Shared building blocks for every page.
 import styled, { css, keyframes } from 'styled-components';
 
-export const mono = 'ui-monospace, "SF Mono", Menlo, monospace';
+// Set per theme in GlobalStyles.
+export const mono = 'var(--mono)';
 
 const rise = keyframes`
   from { opacity: 0; transform: translateY(24px); }

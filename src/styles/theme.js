@@ -1,24 +1,12 @@
-// "AI lab" theme. Matches mockups/shared/theme.css.
-export const lightTheme = {
-  mode: 'light',
-  primary: '#f4f8fb',
-  secondary: '#e8f0f6',
-  text: '#24344a',
-  textSecondary: '#5b6b80',
-  heading: '#0c1624',
-  link: '#0b7a4b',
-  linkHover: '#0b6fae',
-  accent: '#0b7a4b',
-  accent2: '#0b6fae',
-  onAccent: '#ffffff',
-  border: '#0b7a4b2e',
-  shadow: 'rgba(12, 22, 36, 0.12)',
-  card: '#ffffff',
-  cardHover: '#f0f7f4',
-  panel: '#ffffffdd'
-};
-
-export const darkTheme = {
+// The site's three themes. They change only colours, type and the background.
+const mint = {
+  id: 'current',
+  name: 'Current mint',
+  swatch: 'linear-gradient(90deg,#06090f 50%,#5cffb0 50%)',
+  walkers: 0.5,
+  displayFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  bodyFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  monoFont: 'ui-monospace, "SF Mono", Menlo, monospace',
   mode: 'dark',
   primary: '#06090f',
   secondary: '#0d141e',
@@ -36,3 +24,56 @@ export const darkTheme = {
   cardHover: '#121c29',
   panel: '#0d141ed9'
 };
+
+const volume = {
+  ...mint,
+  id: 'volume',
+  name: 'Capture Volume',
+  swatch: 'linear-gradient(90deg,#08193a 50%,#ffbe3d 50%)',
+  walkers: 0.55,
+  displayFont: '"Space Grotesk", sans-serif',
+  bodyFont: '"Space Grotesk", sans-serif',
+  monoFont: '"JetBrains Mono", ui-monospace, monospace',
+  primary: '#08193a',
+  secondary: '#0d2250',
+  text: '#d7e5ff',
+  textSecondary: '#92a9d4',
+  link: '#ffbe3d',
+  linkHover: '#62e0ff',
+  accent: '#ffbe3d',
+  accent2: '#62e0ff',
+  onAccent: '#1c1200',
+  border: '#9cc2ff33',
+  card: '#0d2250',
+  cardHover: '#12295c',
+  panel: '#0d2250d9'
+};
+
+const chrono = {
+  ...mint,
+  id: 'chrono',
+  mode: 'light',
+  name: 'Chronophoto',
+  swatch: 'linear-gradient(90deg,#f3eee3 50%,#c23a17 50%)',
+  walkers: 0.42,
+  displayFont: '"Fraunces", Georgia, serif',
+  bodyFont: '"Instrument Sans", -apple-system, sans-serif',
+  monoFont: '"IBM Plex Mono", ui-monospace, monospace',
+  primary: '#f3eee3',
+  secondary: '#ebe4d6',
+  text: '#35302a',
+  textSecondary: '#6d655a',
+  heading: '#1a1814',
+  link: '#c23a17',
+  linkHover: '#14605a',
+  accent: '#c23a17',
+  accent2: '#14605a',
+  onAccent: '#fff8ee',
+  border: '#1a181426',
+  shadow: 'rgba(26, 24, 20, 0.12)',
+  card: '#fbf8f1',
+  cardHover: '#f7f1e6',
+  panel: '#fbf8f1d9'
+};
+
+export const themes = [mint, volume, chrono];

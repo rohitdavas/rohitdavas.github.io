@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSun, faMoon, faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 const NavbarContainer = styled.nav`
   background-color: ${({ theme }) => theme.primary};
   padding: 0.9rem 0;
   border-bottom: 1px solid ${({ theme }) => theme.border};
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.9rem;
   position: sticky;
   top: 0;
@@ -82,17 +82,19 @@ const NavLink = styled(Link)`
   }
 `;
 
+// A swatch of the current theme; one press steps to the next.
 const ThemeToggle = styled.button`
-  background: none;
-  border: none;
-  color: ${({ theme }) => theme.text};
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid ${({ theme }) => theme.textSecondary};
+  background: ${({ theme }) => theme.swatch};
   cursor: pointer;
-  padding: 0.5rem;
-  font-size: 1.2rem;
-  transition: color 0.3s ease;
+  transition: transform 0.3s, border-color 0.3s;
 
   &:hover {
-    color: ${({ theme }) => theme.link};
+    transform: rotate(180deg);
+    border-color: ${({ theme }) => theme.accent};
   }
 `;
 
@@ -114,7 +116,7 @@ const MenuButton = styled.button`
   }
 `;
 
-const Navbar = ({ toggleTheme }) => {
+const Navbar = ({ toggleTheme, nextTheme }) => {
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
@@ -160,9 +162,12 @@ const Navbar = ({ toggleTheme }) => {
           >
             Contact
           </NavLink>
-          <ThemeToggle onClick={toggleTheme}>
-            <FontAwesomeIcon icon={theme.mode === 'light' ? faMoon : faSun} />
-          </ThemeToggle>
+          <ThemeToggle
+            type="button"
+            onClick={toggleTheme}
+            title={`Theme: ${theme.name}. Switch to ${nextTheme.name}`}
+            aria-label={`Theme: ${theme.name}. Switch to ${nextTheme.name}`}
+          />
         </NavLinks>
       </NavContent>
     </NavbarContainer>
