@@ -1,296 +1,141 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlay, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import React, { useEffect, useState } from 'react';
 import { timelineData } from '../constants/timelineData';
+import { PageShell, Eyebrow, Pill } from '../components/ui';
+import TrackedFigure from '../components/timeline-page/TrackedFigure';
+import ProjectCard from '../components/timeline-page/ProjectCard';
+import { useTimelineFocus, useSeen } from '../components/timeline-page/useTimelineFocus';
+import { poses, shortNames, typeOf } from '../components/timeline-page/content';
 import {
-  TimelineContainer,
-  Content,
-  TitleContainer,
-  Title,
-  TimelineContent,
-  TimelineItem,
-  TimelineText,
-  VideoThumbnail,
-  PlayOverlay,
-  OverlayContent,
-  SubTimelineContainer,
-  SubTimelineScroll,
-  SubTimelineItem,
-  SubTimelineControls,
-  ScrollButton,
-  AchievementsList,
-  OutlineContainer,
-  OutlineTitle,
-  OutlineList,
-  OutlineItem,
-  LinksContainer,
-  LinkItem,
-  VideoContainer,
-  VideoItem,
-  YouTubeEmbed,
-  TypeTag,
-  LocationText
+  Hero, Hud, Meter, Filters, Chip, Layout, Rail, Readout, Outline, Spine, Role, Neuron,
+  RoleHead, Reveal, Place, Actions, Projects
 } from '../styles/TimelineStyles';
 
+const projects = timelineData.flatMap(role => role.subtimeline || []);
+const types = ['All', ...new Set(projects.map(typeOf))];
+const nameOf = role => shortNames[role.title] || role.title;
+
+const scrollBehavior = () =>
+  (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 const Timeline = () => {
-  const [activeSection, setActiveSection] = useState(0);
-  const [canScrollRight, setCanScrollRight] = useState({});
-  const timelineRefs = useRef([]);
-  const scrollContainerRefs = useRef([]);
+  const { spine, role, lit, picked, focus } = useTimelineFocus();
+  const { seen, mark } = useSeen(picked);
+  const [filter, setFilter] = useState({ type: 'All', skill: null });
+  const [navHeight, setNavHeight] = useState(0);
 
+  // The overview sticks just below the site's navbar.
   useEffect(() => {
-    const checkScrollability = () => {
-      const newCanScrollRight = {};
-      scrollContainerRefs.current.forEach((container, index) => {
-        if (container) {
-          // Add a small threshold (1px) to account for rounding errors
-          const canScroll = Math.ceil(container.scrollLeft) < (container.scrollWidth - container.clientWidth - 1);
-          newCanScrollRight[index] = canScroll;
-        }
-      });
-      setCanScrollRight(newCanScrollRight);
-    };
-
-    // Initial check with a slight delay to ensure proper layout
-    setTimeout(checkScrollability, 100);
-
-    // Add scroll event listeners to each container
-    scrollContainerRefs.current.forEach((container, index) => {
-      if (container) {
-        const handleScroll = () => {
-          // Add a small threshold (1px) to account for rounding errors
-          const canScroll = Math.ceil(container.scrollLeft) < (container.scrollWidth - container.clientWidth - 1);
-          setCanScrollRight(prev => ({...prev, [index]: canScroll}));
-        };
-        container.addEventListener('scroll', handleScroll);
-        return () => container.removeEventListener('scroll', handleScroll);
-      }
-    });
-
-    // Check on window resize with debounce
-    let resizeTimer;
-    const handleResize = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(checkScrollability, 100);
-    };
-    window.addEventListener('resize', handleResize);
-    
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      clearTimeout(resizeTimer);
-    };
+    const measure = () => setNavHeight(document.querySelector('nav')?.offsetHeight || 0);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
   }, []);
 
+  // Keep the current role visible in the horizontal overview on phones.
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
-      
-      timelineRefs.current.forEach((ref, index) => {
-        if (ref && ref.offsetTop <= scrollPosition && 
-            (index === timelineRefs.current.length - 1 || 
-             timelineRefs.current[index + 1].offsetTop > scrollPosition)) {
-          setActiveSection(index);
-        }
-      });
-    };
+    const current = spine.current?.parentElement.querySelector('[aria-current]');
+    if (current) {
+      const bar = current.parentElement;
+      bar.scrollLeft += current.getBoundingClientRect().left - bar.getBoundingClientRect().left - 4;
+    }
+  }, [role, spine]);
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+  const matches = (item, { type, skill }) =>
+    (type === 'All' || typeOf(item) === type) &&
+    (!skill || (item.tags || []).some(t => t.toLowerCase() === skill));
 
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (index) => {
-    timelineRefs.current[index]?.scrollIntoView({ 
-      behavior: 'smooth', 
-      block: 'center' 
-    });
+  // Filters only highlight; nothing is removed from the page.
+  const pickType = type => {
+    setFilter({ type, skill: null });
+    if (type === 'All') return;
+    const first = [...spine.current.querySelectorAll('[data-title]')].find(c => c.dataset.type === type);
+    first?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
   };
+  const pickSkill = skill => setFilter(f => ({ type: 'All', skill: f.skill === skill ? null : skill }));
 
-  const handleScroll = (index, direction) => {
-    const container = scrollContainerRefs.current[index];
-    if (!container) return;
-    
-    const scrollAmount = 350;
-    const currentScroll = container.scrollLeft;
-    const targetScroll = direction === 'left' 
-      ? currentScroll - scrollAmount 
-      : currentScroll + scrollAmount;
+  const goTo = index => spine.current
+    .querySelector(`[data-role="${index}"]`)
+    .scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 
-    container.scrollTo({
-      left: targetScroll,
-      behavior: 'smooth'
-    });
-  };
+  const current = timelineData[role];
+  const tracking = picked || nameOf(current);
+  const read = projects.filter(p => seen.has(p.title)).length;
 
   return (
-    <TimelineContainer>
-      <OutlineContainer>
-        <OutlineTitle>Timeline Overview</OutlineTitle>
-        <OutlineList>
-          {timelineData.map((item, index) => (
-            <OutlineItem
-              key={index}
-              active={activeSection === index}
-              onClick={() => scrollToSection(index)}
-            >
-              {item.title}
-              <span className="date">{item.date}</span>
-            </OutlineItem>
-          ))}
-        </OutlineList>
-      </OutlineContainer>
+    <PageShell style={{ '--nav': `${navHeight}px` }}>
+      <Hero>
+        <Eyebrow>sequence 2017 → present · motion log</Eyebrow>
+        <h1>My Journey</h1>
+        <p>Each role is a layer in the network, newest first. Scroll to send the signal through it; the tracked figure mirrors whatever you are reading.</p>
+        <Hud aria-live="polite">
+          model trained on <b>{read}/{projects.length}</b> projects{read === projects.length && ' · converged ✓'}
+          <Meter $value={read / projects.length} />
+        </Hud>
+      </Hero>
 
-      <Content>
-        <TitleContainer>
-          <Title>My Journey</Title>
-        </TitleContainer>
-        <TimelineContent>
+      <Filters role="group" aria-label="Highlight by type">
+        {types.map(type => (
+          <Chip key={type} type="button" aria-pressed={!filter.skill && filter.type === type} onClick={() => pickType(type)}>
+            {type}
+          </Chip>
+        ))}
+      </Filters>
+
+      <Layout>
+        <Rail>
+          <TrackedFigure pose={poses[picked || current.title] || 'walk'} className="figure" />
+          <Readout>tracking: {tracking}</Readout>
+          <Outline aria-label="Timeline overview">
+            {timelineData.map((item, index) => (
+              <button type="button" key={item.title} aria-current={index === role || undefined} onClick={() => goTo(index)}>
+                <b>{nameOf(item)}</b>
+                <span>{item.date}</span>
+              </button>
+            ))}
+          </Outline>
+        </Rail>
+
+        <Spine ref={spine}>
           {timelineData.map((item, index) => (
-            <TimelineItem 
-              key={index}
-              ref={el => timelineRefs.current[index] = el}
-            >
-              <TimelineText>
-                <h3>{item.title}</h3>
-                <div className="date">{item.date}</div>
-                {item.location && <LocationText>{item.location}</LocationText>}
-                <p>{item.description}</p>
-                {item.links && item.links.length > 0 && (
-                  <LinksContainer>
-                    {item.links.map((link, linkIndex) => (
-                      <LinkItem 
-                        key={linkIndex}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        
-                      >
-                        {link.text}
-                      </LinkItem>
-                    ))}
-                  </LinksContainer>
-                )}
-                {item.subtimeline && (
-                  <SubTimelineContainer className={canScrollRight[index] ? 'canScrollRight' : ''}>
-                    <div className="timeline-dots" />
-                    {canScrollRight[index] && (
-                      <SubTimelineControls>
-                        <ScrollButton onClick={() => handleScroll(index, 'left')}>
-                          <FontAwesomeIcon icon={faChevronLeft} />
-                        </ScrollButton>
-                        <ScrollButton onClick={() => handleScroll(index, 'right')}>
-                          <FontAwesomeIcon icon={faChevronRight} />
-                        </ScrollButton>
-                      </SubTimelineControls>
-                    )}
-                    <SubTimelineScroll ref={el => scrollContainerRefs.current[index] = el}>
-                      {item.subtimeline.map((subItem, subIndex) => (
-                        <SubTimelineItem key={subIndex}>
-                          <h4>{subItem.title}</h4>
-                          {subItem.date && <div className="date">{subItem.date}</div>}
-                          <p>{subItem.description}</p>
-                          {subItem.type && <TypeTag>{subItem.type}</TypeTag>}
-                          {subItem.status && (
-                            <div className="status">Status: {subItem.status}</div>
-                          )}
-                          {subItem.links && subItem.links.length > 0 && (
-                            <LinksContainer>
-                              {subItem.links.map((link, linkIndex) => (
-                                <LinkItem 
-                                  key={linkIndex}
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    window.open(link.url, '_blank', 'noopener,noreferrer');
-                                  }}
-                                >
-                                  {link.text}
-                                </LinkItem>
-                              ))}
-                            </LinksContainer>
-                          )}
-                          {subItem.achievements && (
-                            <AchievementsList>
-                              {subItem.achievements.map((achievement, achIndex) => (
-                                <li key={achIndex}>{achievement}</li>
-                              ))}
-                            </AchievementsList>
-                          )}
-                          {subItem.video && (
-                            <VideoContainer>
-                              {Array.isArray(subItem.video) 
-                                ? subItem.video.map((vid, vidIndex) => (
-                                    vid.url.includes('youtube.com') ? (
-                                      <YouTubeEmbed
-                                        key={vidIndex}
-                                        src={vid.url.replace('watch?v=', 'embed/')}
-                                        title={vid.description || 'YouTube Video'}
-                                        frameBorder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowFullScreen
-                                      />
-                                    ) : (
-                                      <VideoItem 
-                                        key={vidIndex}
-                                        href={vid.url} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                      >
-                                        {vid.thumbnail && (
-                                          <img src={vid.thumbnail} alt={vid.description || 'Video thumbnail'} />
-                                        )}
-                                        <PlayOverlay className="play-overlay">
-                                          <OverlayContent>
-                                            <FontAwesomeIcon icon={faPlay} size="2x" />
-                                            <p>{vid.description || 'Watch Video'}</p>
-                                          </OverlayContent>
-                                        </PlayOverlay>
-                                      </VideoItem>
-                                    )
-                                  ))
-                                : (subItem.video.url.includes('youtube.com') ? (
-                                    <YouTubeEmbed
-                                      src={subItem.video.url.replace('watch?v=', 'embed/')}
-                                      title={subItem.video.description || 'YouTube Video'}
-                                      frameBorder="0"
-                                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                      allowFullScreen
-                                    />
-                                  ) : (
-                                    <VideoItem 
-                                      href={subItem.video.url} 
-                                      target="_blank" 
-                                      rel="noopener noreferrer"
-                                    >
-                                      {subItem.video.thumbnail && (
-                                        <img src={subItem.video.thumbnail} alt={subItem.video.description || 'Video thumbnail'} />
-                                      )}
-                                      <PlayOverlay className="play-overlay">
-                                        <OverlayContent>
-                                          <FontAwesomeIcon icon={faPlay} size="2x" />
-                                          <p>{subItem.video.description || 'Watch Video'}</p>
-                                        </OverlayContent>
-                                      </PlayOverlay>
-                                    </VideoItem>
-                                  )
-                                )
-                              }
-                            </VideoContainer>
-                          )}
-                        </SubTimelineItem>
+            <Role key={item.title} data-role={index} $lit={index < lit}>
+              <Neuron aria-hidden="true" />
+              <Reveal>
+                <RoleHead>
+                  <Eyebrow>layer {String(timelineData.length - index).padStart(2, '0')} · {item.date}</Eyebrow>
+                  <h2>{item.title}</h2>
+                  {item.location && <Place>◎ {item.location}</Place>}
+                  <p>{item.description}</p>
+                  {item.links?.length > 0 && (
+                    <Actions>
+                      {item.links.map(link => (
+                        <Pill key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.text} ↗</Pill>
                       ))}
-                    </SubTimelineScroll>
-                  </SubTimelineContainer>
-                )}
-              </TimelineText>
-            </TimelineItem>
+                    </Actions>
+                  )}
+                </RoleHead>
+              </Reveal>
+              {item.subtimeline && (
+                <Projects>
+                  {item.subtimeline.map(project => (
+                    <ProjectCard
+                      key={project.title}
+                      item={project}
+                      active={picked === project.title}
+                      dimmed={!matches(project, filter)}
+                      seen={seen.has(project.title)}
+                      skill={filter.skill}
+                      onSkill={pickSkill}
+                      onFocus={focus}
+                      onRead={mark}
+                    />
+                  ))}
+                </Projects>
+              )}
+            </Role>
           ))}
-        </TimelineContent>
-      </Content>
-    </TimelineContainer>
+        </Spine>
+      </Layout>
+    </PageShell>
   );
 };
 

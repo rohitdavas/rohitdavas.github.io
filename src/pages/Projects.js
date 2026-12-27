@@ -1,254 +1,256 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExternalLinkAlt, faPlay } from '@fortawesome/free-solid-svg-icons';
-import { timelineData } from '../constants/timelineData';
-import OpenSourceProjects from '../components/OpenSourceProjects';
-import openSource from '../data/open-source.json';
+import { Eyebrow, PageShell, Panel, Pill, mono, reveal } from '../components/ui';
+import HangingProjects from '../components/HangingProjects';
+import ProjectNetwork from '../components/projects-page/ProjectNetwork';
+import ProjectCard, { Links } from '../components/projects-page/ProjectCard';
+import { groups, hanging, projects, tagCounts, tagNames } from '../components/projects-page/data';
 
-const ProjectsContainer = styled.section`
-  padding: 2rem 0;
-`;
-
-const Content = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-`;
-
-const Title = styled.h2`
-  color: ${({ theme }) => theme.heading};
-  margin-bottom: 2rem;
-  text-align: center;
-`;
-
-const ProjectGrid = styled.div`
+const Hero = styled.section`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-`;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
 
-const ProjectCard = styled.div`
-  background: ${({ theme }) => theme.card};
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px ${({ theme }) => theme.shadow};
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px ${({ theme }) => theme.shadow};
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const ProjectImage = styled.div`
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  position: relative;
-  background: ${({ theme }) => theme.cardSecondary};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-
-  ${ProjectCard}:hover & img {
-    transform: scale(1.05);
-  }
+const Lead = styled.p`
+  color: ${({ theme }) => theme.textSecondary};
+  font-size: 1.05rem;
+  margin-bottom: 1.1rem;
 `;
 
-const ProjectContent = styled.div`
-  padding: 1.5rem;
-
-  h3 {
-    margin-bottom: 0.5rem;
-    color: ${({ theme }) => theme.heading};
-    font-size: 1.2rem;
-  }
-
-  p {
-    color: ${({ theme }) => theme.text};
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-`;
-
-const Tags = styled.div`
+const Stats = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 0.6rem 1.1rem;
+  font: 12px ${mono};
+  color: ${({ theme }) => theme.textSecondary};
+
+  b { display: block; font-size: 28px; line-height: 1.2; color: ${({ theme }) => theme.heading}; }
 `;
 
-const Tag = styled.span`
-  background: ${({ theme }) => theme.link}15;
-  color: ${({ theme }) => theme.link};
-  padding: 0.2rem 0.6rem;
-  border-radius: 15px;
-  font-size: 0.8rem;
-  border: 1px solid ${({ theme }) => theme.link}30;
-`;
+const Filters = styled(Panel)`
+  position: sticky;
+  top: 4.75rem;
+  z-index: 2;
+  padding: 0.75rem 0.9rem;
+  background: ${({ theme }) => theme.primary};
+  scroll-margin-top: 4.75rem;
 
-const StatusTag = styled(Tag)`
-  background: ${({ theme }) => theme.success}15;
-  color: ${({ theme }) => theme.success};
-  border-color: ${({ theme }) => theme.success}30;
-`;
-
-const Links = styled.div`
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-`;
-
-const Link = styled.a`
-  color: ${({ theme }) => theme.text};
-  font-size: 1.2rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.link};
+  /* too tall to pin on small screens */
+  @media (max-width: 768px), (max-height: 700px) {
+    position: static;
   }
 `;
 
-const FilterContainer = styled.div`
+const Row = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 2rem;
+  align-items: center;
+  gap: 0.4rem;
+
+  & + & { margin-top: 0.5rem; }
 `;
 
-const FilterTag = styled.button`
-  background: ${({ theme, active }) => active ? theme.link : theme.link + '15'};
-  color: ${({ theme, active }) => active ? 'white' : theme.link};
-  padding: 0.3rem 0.8rem;
-  border: 1px solid ${({ theme }) => theme.link};
+const Chip = styled.button`
+  font: 12px ${mono};
+  padding: 0.25rem 0.75rem;
   border-radius: 20px;
+  border: 1px solid ${({ theme }) => theme.border};
+  background: none;
+  color: ${({ theme }) => theme.text};
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.8rem;
 
-  &:hover {
-    background: ${({ theme }) => theme.link};
-    color: white;
+  &[aria-pressed='true'] {
+    background: ${({ theme }) => theme.accent};
+    border-color: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.onAccent};
   }
 `;
+
+const Count = styled.span`
+  margin-left: auto;
+  font: 12px ${mono};
+  color: ${({ theme }) => theme.textSecondary};
+`;
+
+const Role = styled.header`
+  margin: 1.75rem 0 0.75rem;
+  ${reveal}
+
+  h3 { font-size: 1.05rem; margin: 0; }
+  div:first-of-type { font: 11px ${mono}; color: ${({ theme }) => theme.textSecondary}; }
+  p { font-size: 0.9rem; max-width: 75ch; color: ${({ theme }) => theme.textSecondary}; }
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1rem;
+`;
+
+const Empty = styled(Panel)`
+  margin-top: 1.25rem;
+`;
+
+const categories = ['All', 'Open source', 'Work', 'Research'];
+const storageKey = 'projects-seen';
+
+const readSeen = () => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(storageKey)) || []);
+  } catch {
+    return new Set();
+  }
+};
 
 const Projects = () => {
-  // Extract projects from timelineData
-  const projects = timelineData.reduce((acc, timelineItem) => {
-    if (timelineItem.subtimeline) {
-      const projectsFromTimeline = timelineItem.subtimeline.map(subItem => ({
-        title: subItem.title,
-        description: subItem.description,
-        image: subItem.video?.thumbnail || subItem.image|| null,
-        tags: subItem.tags || [],
-        status: subItem.status || null,
-        demoUrl: subItem.video?.url || null,
-        docsUrl: subItem.links?.[0]?.url || null
-      }));
-      return [...acc, ...projectsFromTimeline];
+  const [category, setCategory] = useState('All');
+  const [tag, setTag] = useState(null);
+  const [allTags, setAllTags] = useState(false);
+  const [hover, setHover] = useState(null);
+  const [target, setTarget] = useState(null); // project to scroll to
+  const [seen, setSeen] = useState(readSeen); // remembered between visits
+  const filters = useRef(null);
+
+  const matches = p => (category === 'All' || p.category === category) && (!tag || p.tags.includes(tag));
+  const hits = projects.filter(matches).length;
+  const shownTags = tagNames.filter(t => allTags || tagCounts[t] > 2 || t === tag);
+
+  const visit = id => setSeen(previous => new Set(previous).add(projects[id].name));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...seen]));
+    } catch {
+      // storage can be unavailable; the page works without it
     }
-    return acc;
-  }, []);
+  }, [seen]);
 
-  // Collect all unique tags
-  const allTags = useMemo(() => {
-    const tagSet = new Set();
-    projects.forEach(project => {
-      project.tags.forEach(tag => tagSet.add(tag.toLowerCase()));
-    });
-    return Array.from(tagSet).sort();
-  }, [projects]);
+  // Jumps use scrollIntoView so the router's URL hash stays untouched.
+  useEffect(() => {
+    if (!target) return;
+    const card = document.getElementById(`project-${target.id}`);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    card.focus({ preventScroll: true });
+  }, [target]);
 
-  // State for selected tags
-  const [selectedTags, setSelectedTags] = useState([]);
-
-  // Filter projects based on selected tags
-  const filteredProjects = useMemo(() => {
-    if (selectedTags.length === 0) return projects;
-    return projects.filter(project => 
-      selectedTags.every(tag => 
-        project.tags.map(t => t.toLowerCase()).includes(tag.toLowerCase())
-      )
-    );
-  }, [projects, selectedTags]);
-
-  // Toggle tag selection
-  const toggleTag = (tag) => {
-    setSelectedTags(prevTags => 
-      prevTags.includes(tag) 
-        ? prevTags.filter(t => t !== tag)
-        : [...prevTags, tag]
-    );
+  const open = id => {
+    if (!matches(projects[id])) {
+      setCategory('All');
+      setTag(null);
+    }
+    visit(id);
+    setTarget({ id });
   };
 
+  const toggleTag = name => setTag(current => (current === name ? null : name));
+
+  const tagFromCard = name => {
+    toggleTag(name);
+    filters.current.scrollIntoView();
+  };
+
+  const stats = [
+    [projects.length, 'projects'],
+    [projects.filter(p => p.status === 'In Production').length, 'in production'],
+    [projects.filter(p => p.name.startsWith('Published')).length, 'publications'],
+    [projects.filter(p => seen.has(p.name)).length, 'explored by you']
+  ];
+
   return (
-    <ProjectsContainer>
-      <Content>
-        <OpenSourceProjects
-          title="Open Source"
-          projects={[...openSource.featured, ...openSource.more]}
+    <PageShell>
+      <Hero>
+        <div>
+          <Eyebrow>projects · motion capture · neural networks</Eyebrow>
+          <h1>Things I have built.</h1>
+          <Lead>
+            Open source you can try, work that runs in production, and published research.
+            Touch a node in the network to trace how they connect.
+          </Lead>
+          <Stats>
+            {stats.map(([value, label]) => <div key={label}><b>{value}</b>{label}</div>)}
+          </Stats>
+        </div>
+        <ProjectNetwork
+          active={hover || (tag ? { tag } : null)}
+          seen={seen}
+          matches={matches}
+          onHover={setHover}
+          onOpen={open}
+          onTag={toggleTag}
         />
+      </Hero>
 
-        <Title>Work &amp; Research Projects</Title>
-        
-        {/* Tag Filter */}
-        <FilterContainer>
-          {allTags.map(tag => (
-            <FilterTag 
-              key={tag}
-              active={selectedTags.includes(tag)}
-              onClick={() => toggleTag(tag)}
-            >
-              {tag}
-            </FilterTag>
-          ))}
-        </FilterContainer>
+      <HangingProjects title="Try my projects" projects={hanging} />
 
-        <ProjectGrid>
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={index}>
-              {project.image && (
-                <ProjectImage>
-                  <img src={project.image} alt={project.title} />
-                </ProjectImage>
-              )}
-              <ProjectContent>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <Tags>
-                  {project.tags.map((tag, i) => (
-                    <Tag key={i}>{tag}</Tag>
-                  ))}
-                  {project.status && (
-                    <StatusTag>{project.status}</StatusTag>
-                  )}
-                </Tags>
-                <Links>
-                  {project.docsUrl && (
-                    <Link href={project.docsUrl} target="_blank" rel="noopener noreferrer">
-                      <FontAwesomeIcon icon={faExternalLinkAlt} />
-                    </Link>
-                  )}
-                  {project.demoUrl && (
-                    <Link href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      <FontAwesomeIcon icon={faPlay} />
-                    </Link>
-                  )}
-                </Links>
-              </ProjectContent>
-            </ProjectCard>
+      <h2>All projects</h2>
+      <Filters ref={filters}>
+        <Row role="group" aria-label="Filter by type">
+          {categories.map(name => (
+            <Chip key={name} type="button" aria-pressed={name === category} onClick={() => setCategory(name)}>
+              {name}
+            </Chip>
           ))}
-        </ProjectGrid>
-      </Content>
-    </ProjectsContainer>
+          <Count aria-live="polite">{hits} of {projects.length} projects</Count>
+        </Row>
+        <Row role="group" aria-label="Filter by tag">
+          {shownTags.map(name => (
+            <Chip key={name} type="button" aria-pressed={name === tag} onClick={() => toggleTag(name)}>
+              {name} {tagCounts[name]}
+            </Chip>
+          ))}
+          <Chip type="button" aria-expanded={allTags} onClick={() => setAllTags(value => !value)}>
+            {allTags ? 'fewer tags' : `+${tagNames.length - shownTags.length} tags`}
+          </Chip>
+        </Row>
+      </Filters>
+
+      {groups.map(group => {
+        const items = group.items.filter(matches);
+        if (!items.length) return null;
+        return (
+          <section key={group.title}>
+            <Role>
+              <h3>{group.title}</h3>
+              <div>{group.meta}</div>
+              {group.text && <p>{group.text}</p>}
+              <Links>
+                {group.links.map(link => (
+                  <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.text} ↗</a>
+                ))}
+              </Links>
+            </Role>
+            <Grid>
+              {items.map(project => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  lit={hover?.id === project.id}
+                  onHover={setHover}
+                  onTag={tagFromCard}
+                  onVisit={visit}
+                />
+              ))}
+            </Grid>
+          </section>
+        );
+      })}
+
+      {hits === 0 && (
+        <Empty>
+          No project has both of these.{' '}
+          <Pill as="button" type="button" onClick={() => { setCategory('All'); setTag(null); }}>
+            Show everything
+          </Pill>
+        </Empty>
+      )}
+    </PageShell>
   );
 };
 

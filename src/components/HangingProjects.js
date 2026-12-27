@@ -1,5 +1,6 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
+import ProjectArt from './ProjectArt';
 
 const sway = keyframes`
   from { transform: rotate(-4deg); }
@@ -87,11 +88,11 @@ const HangingProjects = ({ title, projects }) => (
   <Section>
     <h2>{title}</h2>
     <Rail>
-      {projects.map(({ name, icon, color, blurb, tryUrl, tryText, codeUrl }, i) => (
+      {projects.map(({ name, icon, art, color, blurb, tryUrl, tryText, codeUrl }, i) => (
         <Hanger key={name} $duration={2.6 + (i % 4) * 0.5}>
           <Thread $length={threadLengths[i % threadLengths.length]} $color={color} />
           <Card $color={color} href={tryUrl || codeUrl} target="_blank" rel="noopener noreferrer">
-            <span className="icon" aria-hidden="true">{icon}</span>
+            {art ? <ProjectArt art={art} color={color} /> : <span className="icon" aria-hidden="true">{icon}</span>}
             <strong>{name}</strong>
             <small>{blurb}</small>
             <em>{tryText || 'View code'} →</em>

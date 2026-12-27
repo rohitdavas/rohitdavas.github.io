@@ -1,627 +1,467 @@
-import styled, { keyframes, css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
+import { mono, reveal, Panel } from '../components/ui';
 
-const fadeIn = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+const fire = keyframes`
+  from { box-shadow: 0 0 0 0 var(--accent); }
+  to { box-shadow: 0 0 0 16px transparent; }
+`;
+
+const blink = keyframes`
+  50% { opacity: 0.2; }
+`;
+
+const phone = '@media (max-width: 800px)';
+const moving = '@media (prefers-reduced-motion: no-preference)';
+
+export const Hero = styled.header`
+  > p:not(:first-child) {
+    max-width: 560px;
+    margin-top: 0.75rem;
+    color: ${({ theme }) => theme.textSecondary};
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  h1 {
+    margin-bottom: 0;
   }
 `;
 
-const glowPulse = keyframes`
-  0% {
-    box-shadow: 0 0 5px ${({ theme }) => theme.link}40;
-  }
-  50% {
-    box-shadow: 0 0 20px ${({ theme }) => theme.link}60;
-  }
-  100% {
-    box-shadow: 0 0 5px ${({ theme }) => theme.link}40;
+export const Hud = styled.div`
+  margin-top: 1.1rem;
+  font: 12px ${mono};
+  color: ${({ theme }) => theme.textSecondary};
+
+  b {
+    color: ${({ theme }) => theme.accent};
   }
 `;
 
-const arrowPulse = keyframes`
-  0% {
-    transform: translateX(0);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateX(10px);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 0.3;
-  }
-`;
+export const Meter = styled.div`
+  height: 3px;
+  max-width: 320px;
+  margin-top: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: ${({ theme }) => theme.border};
 
-// Shared styles
-const fadeOutOnParentHover = css`
-  transition: all 0.5s ease;
-  .timeline-content:hover & {
-    opacity: 1.0;
-    transform: scale(0.98);
-    
-    &:hover {
-      opacity: 1;
-      filter: none;
-      transform: scale(1);
-    }
-  }
-`;
-
-export const TimelineContainer = styled.div`
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
-  box-sizing: border-box;
-  
-  @media (max-width: 480px) {
-    padding: 0.5rem;
-  }
-`;
-
-export const Content = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-
-  @media (max-width: 768px) {
-    padding: 0;
-  }
-`;
-
-export const TitleContainer = styled.div`
-  text-align: center;
-  margin-bottom: 4rem;
-  animation: ${fadeIn} 1s ease-out;
-`;
-
-export const Title = styled.h2`
-  color: ${({ theme }) => theme.heading};
-  font-size: 3rem;
-  font-weight: bold;
-  position: relative;
-  display: inline-block;
-  
   &::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(
-      90deg,
-      ${({ theme }) => theme.link}00 0%,
-      ${({ theme }) => theme.link} 50%,
-      ${({ theme }) => theme.link}00 100%
-    );
-  }
-`;
-
-export const TimelineContent = styled.div.attrs({ className: 'timeline-content' })`
-  position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: calc(50% - 1px);
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      ${({ theme }) => theme.border}00 0%,
-      ${({ theme }) => theme.border} 15%,
-      ${({ theme }) => theme.border} 85%,
-      ${({ theme }) => theme.border}00 100%
-    );
-
-    @media (max-width: 768px) {
-      left: 30px;
-    }
-  }
-`;
-
-export const TimelineItem = styled.div`
-  width: 100%;
-  margin-bottom: 2rem;
-  background: ${({ theme }) => theme.card};
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-
-  @media (max-width: 480px) {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 8px;
-  }
-`;
-
-export const TimelineText = styled.div`
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadow}40;
-  transition: all 0.5s ease;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      135deg,
-      ${({ theme }) => theme.link}10 0%,
-      ${({ theme }) => theme.background}00 50%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 30px ${({ theme }) => theme.shadow}60;
-
-    &::before {
-      opacity: 1;
-    }
-  }
-
-  h3 {
-    color: ${({ theme }) => theme.heading};
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    position: relative;
-  }
-
-  .date {
-    color: ${({ theme }) => theme.link};
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    display: inline-block;
-    padding: 0.2rem 1rem;
-    background: ${({ theme }) => theme.link}20;
-    border-radius: 20px;
-  }
-
-  p {
-    color: ${({ theme }) => theme.text};
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 1.5rem;
-  }
-`;
-
-export const LocationText = styled.div`
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.text}aa;
-  margin-top: 0.25rem;
-  font-style: italic;
-`;
-
-export const SubTimelineContainer = styled.div.attrs({ className: 'subtimeline-container' })`
-  width: 100%;
-  margin-top: 1rem;
-  background: ${({ theme }) => theme.cardSecondary || theme.card};
-  border-radius: 12px;
-  padding: 1rem;
-  border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  position: relative;
-
-  /* Only show arrow when can scroll right */
-  &.canScrollRight::after {
-    content: '→';
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: ${({ theme }) => theme.link};
-    font-size: 1.2rem;
-    opacity: 0.8;
-    animation: ${arrowPulse} 2s infinite ease-in-out;
-    pointer-events: none;
-    z-index: 10;
-    
-    @media (max-width: 768px) {
-      right: 0.5rem;
-      font-size: 1rem;
-      background: ${({ theme }) => theme.cardSecondary || theme.card}dd;
-      padding: 0.5rem;
-      border-radius: 50%;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-  }
-
-  @media (max-width: 480px) {
-    padding: 0.5rem;
-    border-radius: 8px;
-  }
-`;
-
-export const SubTimelineScroll = styled.div`
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  width: 100%;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.5rem;
-  box-sizing: border-box;
-
-  @media (max-width: 480px) {
-    gap: 0.75rem;
-    padding: 0.25rem;
-  }
-
-  /* Hide scrollbar but keep functionality */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-`;
-
-export const SubTimelineItem = styled.div`
-  flex: 0 0 300px;
-  background: ${({ theme }) => theme.card};
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-right: 1.5rem;
-  border: 1px solid ${({ theme }) => theme.border};
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      ${({ theme }) => theme.card} 0%,
-      ${({ theme }) => theme.card}95 70%,
-      ${({ theme }) => theme.card}90 100%
-    );
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px ${({ theme }) => theme.shadow}30;
-  }
-
-  h4 {
-    color: ${({ theme }) => theme.heading};
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .date {
-    color: ${({ theme }) => theme.link};
-    font-size: 0.8rem;
-    opacity: 0.8;
-    margin-bottom: 0.5rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  p {
-    color: ${({ theme }) => theme.text};
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-    position: relative;
-    z-index: 1;
-  }
-`;
-
-export const VideoThumbnail = styled.a`
-  display: block;
-  position: relative;
-  width: 100%;
-  max-width: 280px;
-  margin: 1.5rem auto 0.5rem;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 15px ${({ theme }) => theme.shadow}20;
-  transition: all 0.3s ease;
-  z-index: 1;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: -20px;
-    right: -20px;
-    bottom: -20px;
-    background: radial-gradient(
-      circle at center,
-      ${({ theme }) => theme.link}10 0%,
-      ${({ theme }) => theme.card}00 70%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px ${({ theme }) => theme.shadow}30;
-    
-    &::before {
-      opacity: 1;
-    }
-    
-    img {
-      transform: scale(1.05);
-    }
-    
-    .play-overlay {
-      opacity: 1;
-      backdrop-filter: blur(2px);
-    }
-  }
-  
-  img {
-    width: 100%;
-    height: auto;
     display: block;
-    transition: transform 0.4s ease;
-  }
-
-  @media (max-width: 768px) {
-    max-width: 100%;
-    margin: 1rem auto 0;
+    height: 100%;
+    width: ${({ $value }) => $value * 100}%;
+    background: linear-gradient(90deg, ${({ theme }) => theme.accent}, ${({ theme }) => theme.accent2});
+    transition: width 0.5s;
   }
 `;
 
-export const PlayOverlay = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: all 0.3s ease;
-`;
-
-export const OverlayContent = styled.div`
-  text-align: center;
-  color: white;
-  padding: 0.5rem;
-  transform: translateY(10px);
-  transition: transform 0.3s ease;
-
-  ${VideoThumbnail}:hover & {
-    transform: translateY(0);
-  }
-
-  svg {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-  }
-
-  p {
-    font-size: 0.8rem;
-    margin: 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    max-width: 90%;
-    margin: 0 auto;
-  }
-`;
-
-export const SubTimelineControls = styled.div`
-  display: flex;
-  gap: 1rem;
-  position: absolute;
-  right: 1rem;
-  top: -2rem;
-  z-index: 3;
-`;
-
-export const ScrollButton = styled.button`
-  background: ${({ theme }) => theme.card};
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: ${({ theme }) => theme.text};
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px ${({ theme }) => theme.shadow}40;
-
-  &:hover {
-    background: ${({ theme }) => theme.link};
-    color: white;
-    transform: translateY(-2px);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    &:hover {
-      background: ${({ theme }) => theme.card};
-      color: ${({ theme }) => theme.text};
-      transform: none;
-    }
-  }
-`;
-
-export const AchievementsList = styled.ul`
-  margin-top: 1rem;
-  padding-left: 1.2rem;
-  list-style: none;
-  transition: all 0.3s ease;
-
-  li {
-    color: ${({ theme }) => theme.text};
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    position: relative;
-    padding-left: 1.5rem;
-    transition: transform 0.2s ease;
-    
-    &::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: ${({ theme }) => theme.link};
-      transition: transform 0.2s ease;
-    }
-    
-    &:hover::before {
-      transform: translateX(5px);
-    }
-  }
-`;
-
-export const OutlineContainer = styled.div`
-  position: fixed;
-  top: 100px;
-  left: 20px;
-  max-width: 200px;
-  background: ${({ theme }) => theme.card}CC;
-  backdrop-filter: blur(8px);
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadow}20;
-  z-index: 100;
-  transition: all 0.3s ease;
-
-  @media (max-width: 1200px) {
-    display: none;
-  }
-`;
-
-export const OutlineTitle = styled.h3`
-  color: ${({ theme }) => theme.heading};
-  font-size: 0.9rem;
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid ${({ theme }) => theme.border}40;
-`;
-
-export const OutlineList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-`;
-
-export const OutlineItem = styled.li`
-  margin-bottom: 0.5rem;
-  font-size: 0.8rem;
-  cursor: pointer;
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  color: ${({ theme, active }) => active ? theme.link : theme.text};
-  background: ${({ active, theme }) => active ? theme.link + '20' : 'transparent'};
-  transform-origin: left;
-  
-  &:hover {
-    color: ${({ theme }) => theme.link};
-    transform: translateX(5px);
-  }
-
-  .date {
-    font-size: 0.7rem;
-    opacity: 0.7;
-    margin-left: 0.5rem;
-  }
-`;
-
-export const LinksContainer = styled.div`
+export const Filters = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin: 1.4rem 0 1.75rem;
 `;
 
-export const LinkItem = styled.a`
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.75rem;
-  background: ${({ theme }) => theme.link}20;
-  color: ${({ theme }) => theme.link} !important;
-  border-radius: 15px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
+export const Chip = styled.button`
+  font: 12px ${mono};
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid ${({ theme }) => theme.border};
+  background: ${({ theme }) => theme.panel};
+  color: ${({ theme }) => theme.text};
   cursor: pointer;
-  z-index: 1;
-  position: relative;
 
-  &:hover {
-    background: ${({ theme }) => theme.link}40;
-    transform: translateY(-2px);
-    text-decoration: none;
-  }
-
-  &:active {
-    transform: translateY(0);
+  &[aria-pressed='true'] {
+    background: ${({ theme }) => theme.accent};
+    border-color: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.onAccent};
   }
 `;
 
-export const VideoContainer = styled.div`
+export const Layout = styled.div`
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+
+  ${phone} {
+    display: block;
+  }
+`;
+
+export const Rail = styled(Panel).attrs({ as: 'aside' })`
+  position: sticky;
+  top: calc(var(--nav, 0px) + 12px);
+  padding: 0.9rem;
+
+  .figure {
+    display: block;
+    width: 100%;
+    height: 240px;
+  }
+
+  /* Short screens: shrink the figure so the whole overview stays visible. */
+  @media (max-height: 700px) {
+    .figure {
+      height: 150px;
+    }
+  }
+
+  ${phone} {
+    top: var(--nav, 0px);
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+    padding: 0.5rem 0.6rem;
+    margin-bottom: 1.25rem;
+    background: ${({ theme }) => theme.primary};
+
+    .figure {
+      grid-row: span 2;
+      height: 92px;
+    }
+  }
+`;
+
+export const Readout = styled.p`
+  font: 11px ${mono};
+  color: ${({ theme }) => theme.accent};
+  margin-bottom: 0.6rem;
+
+  ${phone} {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+`;
+
+export const Outline = styled.nav`
+  button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    line-height: 1.35;
+    padding: 0.4rem 0 0.4rem 0.6rem;
+    background: none;
+    border: 0;
+    border-left: 2px solid ${({ theme }) => theme.border};
+    color: ${({ theme }) => theme.textSecondary};
+    cursor: pointer;
+  }
+
+  b {
+    display: block;
+    font-size: 13px;
+  }
+
+  span {
+    font: 10px ${mono};
+  }
+
+  button[aria-current] {
+    border-color: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.heading};
+  }
+
+  ${phone} {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+
+    button {
+      flex: none;
+      width: auto;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid ${({ theme }) => theme.border};
+      border-radius: 14px;
+    }
+
+    span {
+      display: none;
+    }
+
+    b {
+      font-size: 12px;
+    }
+  }
+`;
+
+export const Spine = styled.div`
+  position: relative;
+  padding-left: 34px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    width: 2px;
+  }
+
+  &::before {
+    bottom: 0;
+    background: ${({ theme }) => theme.border};
+  }
+
+  &::after {
+    height: var(--signal, 0px);
+    background: linear-gradient(${({ theme }) => theme.accent2}, ${({ theme }) => theme.accent});
+    box-shadow: 0 0 10px ${({ theme }) => theme.accent};
+  }
+
+  ${phone} {
+    padding-left: 22px;
+
+    &::before,
+    &::after {
+      left: 4px;
+    }
+  }
+`;
+
+export const Neuron = styled.span`
+  position: absolute;
+  left: -33px;
+  top: 26px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid ${({ theme }) => theme.textSecondary};
+  background: ${({ theme }) => theme.primary};
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 6px;
+    width: 17px;
+    height: 2px;
+    background: ${({ theme }) => theme.border};
+  }
+
+  ${phone} {
+    left: -23px;
+    width: 12px;
+    height: 12px;
+
+    &::after {
+      left: 10px;
+      top: 3px;
+      width: 11px;
+    }
+  }
+`;
+
+export const Role = styled.section`
+  position: relative;
+  margin-bottom: 3.25rem;
+  scroll-margin-top: calc(var(--nav, 0px) + 16px);
+
+  ${phone} {
+    scroll-margin-top: calc(var(--nav, 0px) + 130px);
+  }
+
+  ${({ $lit }) => $lit && css`
+    ${Neuron} {
+      --accent: ${({ theme }) => theme.accent};
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+
+      ${moving} {
+        animation: ${fire} 2.4s ease-out infinite;
+      }
+    }
+  `}
+`;
+
+export const Reveal = styled.div`
+  display: flex;
+  flex-direction: column;
+  ${reveal}
+
+  > * {
+    flex: 1;
+  }
+`;
+
+export const RoleHead = styled(Panel)`
+  h2 {
+    margin: 0 0 0.25rem;
+    line-height: 1.25;
+  }
+
+  > p:not(:first-child) {
+    margin-top: 0.6rem;
+  }
+`;
+
+export const Place = styled.div`
+  font: 12px ${mono};
+  color: ${({ theme }) => theme.textSecondary};
+`;
+
+export const When = styled(Place)``;
+
+export const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+
+  a {
+    font-size: 12px;
+    padding: 0.25rem 0.75rem;
+  }
+`;
+
+export const Projects = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1rem;
 `;
 
-export const VideoItem = styled(VideoThumbnail)`
-  flex: 1;
-  min-width: 200px;
-  max-width: 300px;
+export const Card = styled.article`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: ${({ theme }) => theme.panel};
+  border: 1px solid ${({ theme, $active }) => ($active ? theme.accent : theme.border)};
+  box-shadow: ${({ theme, $active }) => ($active ? `0 0 24px ${theme.border}` : 'none')};
+  opacity: ${({ $dimmed }) => ($dimmed ? 0.45 : 1)};
+  transition: border-color 0.25s, box-shadow 0.25s, opacity 0.25s;
+
+  &:hover,
+  &:focus-within {
+    border-color: ${({ theme }) => theme.accent};
+    opacity: 1;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  > small {
+    align-self: flex-end;
+    margin-top: auto;
+    font: 9px ${mono};
+    color: ${({ theme }) => theme.textSecondary};
+  }
 `;
 
-export const TypeTag = styled.span`
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.5rem;
-  background: ${({ theme }) => theme.link}15;
-  color: ${({ theme }) => theme.link};
-  border-radius: 12px;
-  font-size: 0.8rem;
-  margin-right: 0.5rem;
-  border: 1px solid ${({ theme }) => theme.link}30;
+export const Meta = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  font: 11px ${mono};
 `;
 
-export const YouTubeEmbed = styled.iframe`
-  width: 100%;
-  max-width: 560px;
-  height: 100%;
-  margin: 10px 0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+export const Type = styled.span`
+  color: ${({ theme }) => theme.accent2};
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+`;
+
+export const Status = styled.span`
+  color: ${({ theme, $wip }) => ($wip ? theme.accent2 : theme.accent)};
+
+  &::before {
+    content: '● ';
+  }
+
+  ${moving} {
+    ${({ $wip }) => $wip && css`
+      &::before {
+        animation: ${blink} 1.4s steps(2) infinite;
+      }
+    `}
+  }
+`;
+
+export const Tags = styled.div`
+  button {
+    background: none;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] {
+    background: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.onAccent};
+  }
+`;
+
+// A media frame with motion-capture tracking corners.
+export const Media = styled.div`
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+
+  img,
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  &::before {
+    --c: linear-gradient(${({ theme }) => theme.accent}, ${({ theme }) => theme.accent});
+    content: '';
+    position: absolute;
+    inset: 8px;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      var(--c) 0 0 / 14px 2px, var(--c) 0 0 / 2px 14px, var(--c) 100% 0 / 14px 2px, var(--c) 100% 0 / 2px 14px,
+      var(--c) 0 100% / 14px 2px, var(--c) 0 100% / 2px 14px, var(--c) 100% 100% / 14px 2px, var(--c) 100% 100% / 2px 14px;
+    background-repeat: no-repeat;
+    transition: inset 0.3s;
+  }
+
+  &:hover::before {
+    inset: 16px;
+  }
+`;
+
+export const Play = styled.span`
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  background: #000b;
+  color: #fff;
+`;
+
+export const Caption = styled.span`
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 12px 7px;
+  font: 11px ${mono};
+  color: #fff;
+  background: linear-gradient(transparent, #000d);
 `;

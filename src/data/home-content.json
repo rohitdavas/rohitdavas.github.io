@@ -1,7 +1,8 @@
 {
   "profile": {
     "name": "Rohit Kumar",
-    "title": "An AI Engineer | Production Focused",
+    "headline": "I teach machines to see movement.",
+    "title": "AI Engineer · markerless motion tracking",
     "images": {
       "front": "/images/rohit-work-compressed.jpg",
       "back": "/images/coder.png"
@@ -24,7 +25,7 @@
       "Reading",
       "Writing",
       "Podcasts",
-      "hiking", 
+      "hiking",
       "Workouts",
       "Programming"
     ],
@@ -41,7 +42,7 @@
       "NLP",
       "Research",
       "Data pipelines",
-      "Synthetic data generation ( vision ) "
+      "Synthetic data"
     ],
     "Frameworks & Tools": [
       "PyTorch",
@@ -54,7 +55,7 @@
       "Git",
       "Docker",
       "Linux"
-    ], 
+    ],
     "Simulation": [
       "Blender",
       "Unreal Engine",
@@ -62,9 +63,43 @@
     ]
   },
   "establishedWork": [
-    "Hand tracking AI solution",
-    "Instrument Tracking AI solution",
-    "Full body tracking",
-    "Publications"
+    {
+      "title": "Hand tracking",
+      "description": "Low-resolution hand tracking, built for production and in daily use.",
+      "status": "In production"
+    },
+    {
+      "title": "Instrument tracking",
+      "description": "Vision-based tracking for guitar and violin, with a Blender rendering pipeline.",
+      "status": "In production"
+    },
+    {
+      "title": "Full body tracking",
+      "description": "Better AI model and architecture fixes for existing full body tracking.",
+      "status": "In production"
+    },
+    {
+      "title": "Publications",
+      "description": "Location privacy with smart data agents, at AINA'21 and IEEE SSCI'20.",
+      "status": "Published"
+    },
+    {
+      "title": "Lull",
+      "description": "Open source reader for markdown and EPUB that picks up where you left off.",
+      "status": "Open source",
+      "art": "reading",
+      "color": "#e0a96d",
+      "url": "https://rohitdavas.github.io/lull/",
+      "linkText": "Open Lull"
+    },
+    {
+      "title": "AI Book Translator & Audiobooks",
+      "description": "Open source kit: ebooks from 102 languages into English, then into audiobooks, with local AI.",
+      "status": "Open source",
+      "art": "translating",
+      "color": "#3498db",
+      "url": "https://rohitdavas.github.io/ai-book-translator-audiobooks/",
+      "linkText": "Visit the project"
+    }
   ]
 }

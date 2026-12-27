@@ -1,113 +1,56 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faLinkedin, 
-  faGithub, 
-  faInstagram 
-} from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { PageShell, Eyebrow } from '../components/ui';
+import ContactForm from '../components/contact-page/ContactForm';
+import MocapStage from '../components/contact-page/MocapStage';
+import SocialCards from '../components/contact-page/SocialCards';
 import homeContent from '../data/home-content.json';
 
-const ContactContainer = styled.div`
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+const Lead = styled.p`
+  max-width: 560px;
+  font-size: 1.1rem;
+  color: ${({ theme }) => theme.textSecondary};
 `;
 
-const SocialLinks = styled.div`
-  display: flex;
-  gap: 2rem;
-  margin-bottom: 2rem;
-`;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
 
-const SocialLink = styled.a`
-  color: ${({ theme }) => theme.text};
-  font-size: 2rem;
-  transition: color 0.3s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.link};
+  @media (max-width: 820px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const ContactForm = styled.form`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const FormGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const Label = styled.label`
-  margin-bottom: 0.5rem;
-  color: ${({ theme }) => theme.text};
-`;
-
-const Input = styled.input`
-  padding: 0.75rem;
-  border: 1px solid ${({ theme }) => theme.text}50;
-  border-radius: 4px;
-  font-size: 1rem;
-`;
-
-const TextArea = styled.textarea`
-  padding: 0.75rem;
-  border: 1px solid ${({ theme }) => theme.text}50;
-  border-radius: 4px;
-  font-size: 1rem;
-  min-height: 150px;
-  resize: vertical;
-`;
-
-const SubmitButton = styled.button`
-  background-color: ${({ theme }) => theme.link};
-  color: white;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-
-  &:hover {
-    background-color: ${({ theme }) => theme.link}dd;
-  }
-
-  &:disabled {
-    background-color: ${({ theme }) => theme.text}50;
-    cursor: not-allowed;
-  }
-`;
-
-const StatusMessage = styled.div`
-  margin-top: 1rem;
-  padding: 1rem;
-  border-radius: 4px;
-  text-align: center;
-  color: ${({ theme, success }) => success ? theme.success : theme.error};
-  background-color: ${({ theme, success }) => success ? theme.success + '15' : theme.error + '15'};
-`;
+const emptyForm = { name: '', email: '', message: '' };
+const visitKey = 'contact-visits';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState(emptyForm);
   const [status, setStatus] = useState({
     submitting: false,
     info: { error: false, msg: null }
   });
+  const [focus, setFocus] = useState(-1);
+  const [sentAt, setSentAt] = useState(0);
+  // The greeting changes as the visitor comes back.
+  const [visit] = useState(() => Number(sessionStorage.getItem(visitKey) || 0) + 1);
+  useEffect(() => sessionStorage.setItem(visitKey, visit), [visit]);
 
   const { socialLinks } = homeContent.profile;
+
+  const captured = [
+    formData.name.trim() !== '',
+    /^\S+@\S+$/.test(formData.email.trim()),
+    formData.message.trim() !== ''
+  ];
+  // How strongly each field lights up the network; a message is at full strength around 80 characters.
+  const fill = [
+    captured[0] ? 1 : 0,
+    captured[1] ? 1 : Math.min(0.5, formData.email.length / 20),
+    Math.min(1, formData.message.trim().length / 80)
+  ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -115,11 +58,14 @@ const Contact = () => {
       ...prev,
       [name]: value
     }));
+    setSentAt(0);
+    setStatus(prev => ({ ...prev, info: { error: false, msg: null } }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus(prevStatus => ({ ...prevStatus, submitting: true }));
+    setSentAt(0);
+    setStatus({ submitting: true, info: { error: false, msg: null } });
 
     try {
       const response = await fetch('https://formspree.io/f/xqakoary', {
@@ -135,10 +81,11 @@ const Contact = () => {
       if (response.ok) {
         setStatus({
           submitting: false,
-          info: { error: false, msg: 'Thanks for your message and time. ! I will get back to you soon.' }
+          info: { error: false, msg: 'Thanks for your message and time! I will get back to you soon.' }
         });
+        setSentAt(Date.now());
         // Reset form
-        setFormData({ name: '', email: '', message: '' });
+        setFormData(emptyForm);
       } else {
         setStatus({
           submitting: false,
@@ -154,77 +101,37 @@ const Contact = () => {
   };
 
   return (
-    <ContactContainer>
-      <SocialLinks>
-        {socialLinks.linkedin && (
-          <SocialLink href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
-            <FontAwesomeIcon icon={faLinkedin} />
-          </SocialLink>
-        )}
-        {socialLinks.github && (
-          <SocialLink href={socialLinks.github} target="_blank" rel="noopener noreferrer">
-            <FontAwesomeIcon icon={faGithub} />
-          </SocialLink>
-        )}
-        {socialLinks.instagram && (
-          <SocialLink href={socialLinks.instagram} target="_blank" rel="noopener noreferrer">
-            <FontAwesomeIcon icon={faInstagram} />
-          </SocialLink>
-        )}
-        {socialLinks.email && (
-          <SocialLink href={`mailto:${socialLinks.email}`}>
-            <FontAwesomeIcon icon={faEnvelope} />
-          </SocialLink>
-        )}
-      </SocialLinks>
+    <PageShell>
+      <Eyebrow>
+        {visit > 1 ? `contact · signal recognised · visit ${visit}` : 'contact · new signal detected'}
+      </Eyebrow>
+      <h1>Let's build something that sees.</h1>
+      <Lead>
+        Open to collaborating on innovative ideas and impactful business opportunities.
+        Send a message, or find me on the networks below.
+      </Lead>
 
-      <ContactForm onSubmit={handleSubmit}>
-        <FormGroup>
-          <Label htmlFor="name">Name</Label>
-          <Input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-        </FormGroup>
-        <FormGroup>
-          <Label htmlFor="email">Email</Label>
-          <Input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </FormGroup>
-        <FormGroup>
-          <Label htmlFor="message">Message</Label>
-          <TextArea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-          />
-        </FormGroup>
-        <SubmitButton 
-          type="submit" 
-          disabled={status.submitting}
-        >
-          {status.submitting ? 'Sending...' : 'Send Message'}
-        </SubmitButton>
-        
-        {status.info.msg && (
-          <StatusMessage success={!status.info.error}>
-            {status.info.msg}
-          </StatusMessage>
-        )}
-      </ContactForm>
-    </ContactContainer>
+      <Grid>
+        <ContactForm
+          values={formData}
+          captured={captured}
+          status={status}
+          onChange={handleChange}
+          onFocus={setFocus}
+          onSubmit={handleSubmit}
+        />
+        <MocapStage
+          values={formData}
+          fill={fill}
+          focus={focus}
+          submitting={status.submitting}
+          sentAt={sentAt}
+        />
+      </Grid>
+
+      <h2>Find me elsewhere</h2>
+      <SocialCards links={socialLinks} />
+    </PageShell>
   );
 };
 

@@ -9,19 +9,21 @@ import Home from './pages/Home';
 import Timeline from './pages/Timeline';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import AiBackground from './components/AiBackground';
 
 // Wrapper component to track page views
 const RouteTracker = () => {
   const location = useLocation();
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     ReactGA.send({
       hitType: 'pageview', 
       page: location.pathname
     });
   }, [location]);
 
-  return null;
+  return <AiBackground path={location.pathname} />;
 };
 
 function App() {
@@ -34,8 +36,8 @@ function App() {
 
   return (
     <Router>
-      <RouteTracker /> {/* Add route tracking */}
       <ThemeProvider theme={theme}>
+        <RouteTracker /> {/* Page views and the AI background */}
         <GlobalStyles />
         <Navbar toggleTheme={toggleTheme} />
         <main>

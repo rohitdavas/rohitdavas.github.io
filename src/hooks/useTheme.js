@@ -2,14 +2,12 @@ import { useState, useEffect } from 'react';
 import { lightTheme, darkTheme } from '../styles/theme';
 
 const useTheme = () => {
-  const [themeMode, setThemeMode] = useState('light');
+  const [themeMode, setThemeMode] = useState('dark');
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
       setThemeMode(savedTheme);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setThemeMode('dark');
     }
   }, []);
 

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import styled, { useTheme } from 'styled-components';
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSun, faMoon, faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 const NavbarContainer = styled.nav`
   background-color: ${({ theme }) => theme.primary};
-  padding: 1rem 0;
-  box-shadow: 0 2px 4px ${({ theme }) => theme.shadow};
+  padding: 0.9rem 0;
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -24,7 +26,7 @@ const NavContent = styled.div`
 `;
 
 const Logo = styled(Link)`
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: ${({ theme }) => theme.heading};
   text-decoration: none;
@@ -112,7 +114,8 @@ const MenuButton = styled.button`
   }
 `;
 
-const Navbar = ({ toggleTheme, theme }) => {
+const Navbar = ({ toggleTheme }) => {
+  const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -158,7 +161,7 @@ const Navbar = ({ toggleTheme, theme }) => {
             Contact
           </NavLink>
           <ThemeToggle onClick={toggleTheme}>
-            <FontAwesomeIcon icon={theme === 'light' ? faMoon : faSun} />
+            <FontAwesomeIcon icon={theme.mode === 'light' ? faMoon : faSun} />
           </ThemeToggle>
         </NavLinks>
       </NavContent>
