@@ -162,6 +162,13 @@ const Navbar = ({ toggleTheme, nextTheme }) => {
           >
             Contact
           </NavLink>
+          <NavLink 
+            to="/zen" 
+            active={location.pathname === '/zen'} 
+            onClick={closeMenu}
+          >
+            Zen
+          </NavLink>
           <ThemeToggle
             type="button"
             onClick={toggleTheme}
