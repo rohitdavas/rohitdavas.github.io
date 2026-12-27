@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { Eyebrow, PageShell, Panel, Pill, mono, reveal } from '../components/ui';
-import HangingProjects from '../components/HangingProjects';
+import { Eyebrow, PageShell, mono } from '../components/ui';
 import ProjectNetwork from '../components/projects-page/ProjectNetwork';
-import ProjectCard, { Links } from '../components/projects-page/ProjectCard';
-import { groups, hanging, projects, tagCounts, tagNames } from '../components/projects-page/data';
+import TryMyWork from '../components/projects-page/TryMyWork';
+import WorkPanel from '../components/projects-page/WorkPanel';
+import Experiments from '../components/projects-page/Experiments';
+import { projects } from '../components/projects-page/data';
 
 const Hero = styled.section`
   display: grid;
@@ -33,71 +34,6 @@ const Stats = styled.div`
   b { display: block; font-size: 28px; line-height: 1.2; color: ${({ theme }) => theme.heading}; }
 `;
 
-const Filters = styled(Panel)`
-  position: sticky;
-  top: 4.75rem;
-  z-index: 2;
-  padding: 0.75rem 0.9rem;
-  background: ${({ theme }) => theme.primary};
-  scroll-margin-top: 4.75rem;
-
-  /* too tall to pin on small screens */
-  @media (max-width: 768px), (max-height: 700px) {
-    position: static;
-  }
-`;
-
-const Row = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-
-  & + & { margin-top: 0.5rem; }
-`;
-
-const Chip = styled.button`
-  font: 12px ${mono};
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  border: 1px solid ${({ theme }) => theme.border};
-  background: none;
-  color: ${({ theme }) => theme.text};
-  cursor: pointer;
-
-  &[aria-pressed='true'] {
-    background: ${({ theme }) => theme.accent};
-    border-color: ${({ theme }) => theme.accent};
-    color: ${({ theme }) => theme.onAccent};
-  }
-`;
-
-const Count = styled.span`
-  margin-left: auto;
-  font: 12px ${mono};
-  color: ${({ theme }) => theme.textSecondary};
-`;
-
-const Role = styled.header`
-  margin: 1.75rem 0 0.75rem;
-  ${reveal}
-
-  h3 { font-size: 1.05rem; margin: 0; }
-  div:first-of-type { font: 11px ${mono}; color: ${({ theme }) => theme.textSecondary}; }
-  p { font-size: 0.9rem; max-width: 75ch; color: ${({ theme }) => theme.textSecondary}; }
-`;
-
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 1rem;
-`;
-
-const Empty = styled(Panel)`
-  margin-top: 1.25rem;
-`;
-
-const categories = ['All', 'Open source', 'Work', 'Research'];
 const storageKey = 'projects-seen';
 
 const readSeen = () => {
@@ -109,19 +45,14 @@ const readSeen = () => {
 };
 
 const Projects = () => {
-  const [category, setCategory] = useState('All');
-  const [tag, setTag] = useState(null);
-  const [allTags, setAllTags] = useState(false);
+  // What is open under the cards: { card }, { tag }, { id } or null. Phones start with Captury open.
+  const [view, setView] = useState(() => (window.matchMedia('(max-width: 700px)').matches ? { card: 'captury' } : null));
   const [hover, setHover] = useState(null);
-  const [target, setTarget] = useState(null); // project to scroll to
+  const [jump, setJump] = useState(null); // { id } of a project to show, or { panel: true }
   const [seen, setSeen] = useState(readSeen); // remembered between visits
-  const filters = useRef(null);
+  const panel = useRef(null);
 
-  const matches = p => (category === 'All' || p.category === category) && (!tag || p.tags.includes(tag));
-  const hits = projects.filter(matches).length;
-  const shownTags = tagNames.filter(t => allTags || tagCounts[t] > 2 || t === tag);
-
-  const visit = id => setSeen(previous => new Set(previous).add(projects[id].name));
+  const visit = useCallback(id => setSeen(previous => new Set(previous).add(projects[id].name)), []);
 
   useEffect(() => {
     try {
@@ -133,28 +64,37 @@ const Projects = () => {
 
   // Jumps use scrollIntoView so the router's URL hash stays untouched.
   useEffect(() => {
-    if (!target) return;
-    const card = document.getElementById(`project-${target.id}`);
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    card.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-    card.focus({ preventScroll: true });
-  }, [target]);
+    if (!jump) return;
+    const spot = jump.id == null ? null : document.getElementById(`project-${jump.id}`);
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    (spot || panel.current)?.scrollIntoView({ block: spot ? 'center' : 'nearest', behavior });
+    spot?.focus({ preventScroll: true });
+  }, [jump]);
 
-  const open = id => {
-    if (!matches(projects[id])) {
-      setCategory('All');
-      setTag(null);
-    }
+  // A network node opens wherever that project lives.
+  const show = id => {
+    const { cluster } = projects[id];
     visit(id);
-    setTarget({ id });
+    if (cluster === 'other') setView({ id });
+    else if (cluster !== 'more') setView({ card: cluster });
+    setJump({ id });
   };
 
-  const toggleTag = name => setTag(current => (current === name ? null : name));
-
-  const tagFromCard = name => {
-    toggleTag(name);
-    filters.current.scrollIntoView();
+  const showTag = tag => {
+    setView({ tag });
+    setJump({ panel: true });
   };
+
+  const toggleCard = card => {
+    const closing = view?.card === card;
+    setView(closing ? null : { card });
+    setJump(closing ? null : { panel: true });
+  };
+
+  const hoverCard = card => setHover(card && {
+    ids: card.items.map(p => p.id),
+    label: `${card.title} · ${card.items.length} in the network`
+  });
 
   const stats = [
     [projects.length, 'projects'],
@@ -178,78 +118,26 @@ const Projects = () => {
           </Stats>
         </div>
         <ProjectNetwork
-          active={hover || (tag ? { tag } : null)}
+          active={hover || (view?.tag ? { tag: view.tag } : null)}
           seen={seen}
-          matches={matches}
           onHover={setHover}
-          onOpen={open}
-          onTag={toggleTag}
+          onOpen={show}
+          onTag={showTag}
         />
       </Hero>
 
-      <HangingProjects title="Try my projects" projects={hanging} />
-
-      <h2>All projects</h2>
-      <Filters ref={filters}>
-        <Row role="group" aria-label="Filter by type">
-          {categories.map(name => (
-            <Chip key={name} type="button" aria-pressed={name === category} onClick={() => setCategory(name)}>
-              {name}
-            </Chip>
-          ))}
-          <Count aria-live="polite">{hits} of {projects.length} projects</Count>
-        </Row>
-        <Row role="group" aria-label="Filter by tag">
-          {shownTags.map(name => (
-            <Chip key={name} type="button" aria-pressed={name === tag} onClick={() => toggleTag(name)}>
-              {name} {tagCounts[name]}
-            </Chip>
-          ))}
-          <Chip type="button" aria-expanded={allTags} onClick={() => setAllTags(value => !value)}>
-            {allTags ? 'fewer tags' : `+${tagNames.length - shownTags.length} tags`}
-          </Chip>
-        </Row>
-      </Filters>
-
-      {groups.map(group => {
-        const items = group.items.filter(matches);
-        if (!items.length) return null;
-        return (
-          <section key={group.title}>
-            <Role>
-              <h3>{group.title}</h3>
-              <div>{group.meta}</div>
-              {group.text && <p>{group.text}</p>}
-              <Links>
-                {group.links.map(link => (
-                  <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.text} ↗</a>
-                ))}
-              </Links>
-            </Role>
-            <Grid>
-              {items.map(project => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  lit={hover?.id === project.id}
-                  onHover={setHover}
-                  onTag={tagFromCard}
-                  onVisit={visit}
-                />
-              ))}
-            </Grid>
-          </section>
-        );
-      })}
-
-      {hits === 0 && (
-        <Empty>
-          No project has both of these.{' '}
-          <Pill as="button" type="button" onClick={() => { setCategory('All'); setTag(null); }}>
-            Show everything
-          </Pill>
-        </Empty>
+      <TryMyWork open={view?.card} onToggle={toggleCard} onHover={hoverCard} onVisit={visit} />
+      {view && (
+        <WorkPanel
+          ref={panel}
+          view={view}
+          found={jump?.id}
+          onClose={() => setView(null)}
+          onShow={show}
+          onVisit={visit}
+        />
       )}
+      <Experiments found={jump?.id} onHover={p => setHover(p && { id: p.id })} onVisit={visit} />
     </PageShell>
   );
 };

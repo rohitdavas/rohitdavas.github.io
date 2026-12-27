@@ -20,7 +20,6 @@ const Box = styled(Panel)`
   }
 
   g { cursor: pointer; outline: none; }
-  g.off { opacity: 0.25; }
   .project { fill: ${({ theme }) => theme.primary}; stroke: ${({ theme }) => theme.accent2}; stroke-width: 1.5; }
   g.seen .project { fill: ${({ theme }) => theme.accent2}; }
   g.lit .project { r: 8px; fill: ${({ theme }) => theme.accent}; stroke: ${({ theme }) => theme.accent}; }
@@ -46,11 +45,12 @@ const hubs = tagNames.filter(t => tagCounts[t] > 1).slice(0, 9)
   .map((tag, i, all) => ({ tag, at: ring(i + 0.5, all.length, i % 2 ? 140 : 100) }));
 const nodes = projects.map(p => ({ ...p, at: ring(p.id, projects.length, 205) }));
 
-// `active` is { id } for a project, { tag } for a tag, or null.
-const ProjectNetwork = ({ active, seen, matches, onHover, onOpen, onTag }) => {
-  const litIds = active?.id != null ? [active.id]
-    : active?.tag ? projects.filter(p => p.tags.includes(active.tag)).map(p => p.id) : [];
-  const litTags = active?.id != null ? projects[active.id].tags : active?.tag ? [active.tag] : [];
+// `active` is { id } for a project, { tag } for a tag, { ids, label } for a group, or null.
+const ProjectNetwork = ({ active, seen, onHover, onOpen, onTag }) => {
+  let litIds = active?.ids || [];
+  if (active?.id != null) litIds = [active.id];
+  if (active?.tag) litIds = projects.filter(p => p.tags.includes(active.tag)).map(p => p.id);
+  const litTags = active?.tag ? [active.tag] : litIds.flatMap(id => projects[id].tags);
 
   const control = (target, label, action) => ({
     tabIndex: 0,
@@ -75,6 +75,8 @@ const ProjectNetwork = ({ active, seen, matches, onHover, onOpen, onTag }) => {
     readout = `${p.name} · ${p.category.toLowerCase()} · click to open`;
   } else if (active?.tag) {
     readout = `${active.tag}: ${litIds.length} projects`;
+  } else if (active?.label) {
+    readout = active.label;
   }
 
   return (
@@ -90,7 +92,7 @@ const ProjectNetwork = ({ active, seen, matches, onHover, onOpen, onTag }) => {
         {nodes.map(p => (
           <g
             key={p.id}
-            className={[seen.has(p.name) && 'seen', litIds.includes(p.id) && 'lit', !matches(p) && 'off'].filter(Boolean).join(' ')}
+            className={[seen.has(p.name) && 'seen', litIds.includes(p.id) && 'lit'].filter(Boolean).join(' ')}
             {...control({ id: p.id }, p.name, () => onOpen(p.id))}
           >
             <circle cx={p.at[0]} cy={p.at[1]} r="14" fill="transparent" />
@@ -98,7 +100,7 @@ const ProjectNetwork = ({ active, seen, matches, onHover, onOpen, onTag }) => {
           </g>
         ))}
         {hubs.map(({ tag, at }) => (
-          <g key={tag} className={litTags.includes(tag) ? 'lit' : undefined} {...control({ tag }, `Filter by ${tag}`, () => onTag(tag))}>
+          <g key={tag} className={litTags.includes(tag) ? 'lit' : undefined} {...control({ tag }, `Projects with ${tag}`, () => onTag(tag))}>
             <circle className="tag" cx={at[0]} cy={at[1]} r="4" />
             <text x={at[0]} y={at[1] - 9} textAnchor="middle">{tag}</text>
           </g>

@@ -27,6 +27,7 @@
   "scripts": {
     "start": "HOST=0.0.0.0 react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node growth/build.mjs --site",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",

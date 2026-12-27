@@ -24,8 +24,10 @@ const add = (group, project) => {
 };
 
 const open = { title: 'Open source', meta: 'on GitHub', text: '', links: [], items: [] };
+// `cluster` says where a project lives on the page: a hanging card, the small experiments, or neither.
 [...openSource.featured, ...openSource.more].forEach(p => add(open, {
   ...p,
+  cluster: openSource.featured.includes(p) ? p.name : 'more',
   category: 'Open source',
   links: [...(p.tryUrl ? [{ url: p.tryUrl, text: p.tryText }] : []), { url: p.codeUrl, text: 'View code' }]
 }));
@@ -44,7 +46,10 @@ timelineData.filter(role => !role.title.startsWith('BTech')).forEach(role => {
   const items = role.subtimeline || [{ title: role.title, description: role.description, type: 'AI Research' }];
   items.forEach(item => {
     const videos = [].concat(item.video || []);
+    let cluster = /Captury/.test(role.title) ? 'captury' : 'other';
+    if (item.title.startsWith('Published')) cluster = 'research';
     add(group, {
+      cluster,
       name: item.title,
       description: item.description,
       category: research ? 'Research' : 'Work',
@@ -64,5 +69,3 @@ const tally = {};
 projects.forEach(p => p.tags.forEach(t => { tally[t] = (tally[t] || 0) + 1; }));
 export const tagCounts = tally;
 export const tagNames = Object.keys(tally).sort((a, b) => tally[b] - tally[a] || a.localeCompare(b));
-
-export const hanging = open.items.filter(p => p.icon);

@@ -120,6 +120,7 @@ const Navbar = ({ toggleTheme, nextTheme }) => {
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const path = location.pathname.replace(/\/*$/, '/');
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
@@ -136,38 +137,45 @@ const Navbar = ({ toggleTheme, nextTheme }) => {
         <NavLinks isOpen={isOpen}>
           <NavLink 
             to="/" 
-            active={location.pathname === '/'} 
+            active={path === '/'} 
             onClick={closeMenu}
           >
             Home
           </NavLink>
           <NavLink 
-            to="/timeline" 
-            active={location.pathname === '/timeline'} 
+            to="/timeline/" 
+            active={path === '/timeline/'} 
             onClick={closeMenu}
           >
             Timeline
           </NavLink>
           <NavLink 
-            to="/projects" 
-            active={location.pathname === '/projects'} 
+            to="/projects/" 
+            active={path === '/projects/'} 
             onClick={closeMenu}
           >
             Projects
           </NavLink>
           <NavLink 
-            to="/books" 
-            active={location.pathname === '/books'} 
+            to="/books/" 
+            active={path === '/books/'} 
             onClick={closeMenu}
           >
             Books
           </NavLink>
           <NavLink 
-            to="/contact" 
-            active={location.pathname === '/contact'} 
+            to="/contact/" 
+            active={path === '/contact/'} 
             onClick={closeMenu}
           >
             Contact
+          </NavLink>
+          <NavLink to="/zen/" onClick={closeMenu}>
+            Zen
+          </NavLink>
+          {/* the blog is static pages made by the build, so a full page load */}
+          <NavLink as="a" href="/blog/" onClick={closeMenu}>
+            Blog
           </NavLink>
           <ThemeToggle
             type="button"

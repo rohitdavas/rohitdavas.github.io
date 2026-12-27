@@ -1,0 +1,27 @@
+{
+  "/": {
+    "title": "Rohit Kumar · AI Engineer, markerless motion tracking",
+    "shareTitle": "Rohit Kumar · I teach machines to see movement",
+    "description": "Rohit Kumar, AI Engineer building vision-based AI for markerless motion tracking. Maker of Lull, a quiet reader, and a local AI book translator."
+  },
+  "/timeline/": {
+    "title": "Timeline · Rohit Kumar",
+    "description": "Rohit Kumar's work and research, from IIT Jammu to motion tracking at Captury."
+  },
+  "/projects/": {
+    "title": "Projects · Rohit Kumar",
+    "description": "Open source you can try, motion tracking in production, and published research by Rohit Kumar."
+  },
+  "/books/": {
+    "title": "Books · Rohit Kumar",
+    "description": "The books Rohit Kumar has read and is reading now."
+  },
+  "/zen/": {
+    "title": "Zen mode · Rohit Kumar",
+    "description": "A quiet box breathing exercise: inhale, hold, exhale and hold, four seconds each."
+  },
+  "/contact/": {
+    "title": "Contact · Rohit Kumar",
+    "description": "Send Rohit Kumar a message or find him on GitHub and LinkedIn."
+  }
+}

@@ -1,5 +1,5 @@
 // A small looping illustration of what each project does.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const Svg = styled.svg`
@@ -141,7 +141,76 @@ const Radar = () => (
   </>
 );
 
+// A tracked figure walking on the spot.
+const Walker = () => {
+  const bones = useRef(null);
+  const joints = useRef(null);
+  useEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame;
+    const pose = (ms) => {
+      const t = still ? 1 : ms / 420;
+      const hip = [72, 34 + Math.abs(Math.cos(t)) * 2];
+      const neck = [hip[0] + 1, hip[1] - 18];
+      const head = [neck[0] + 1, neck[1] - 6];
+      const limb = (from, a, b, l) => {
+        const mid = [from[0] + Math.sin(a) * l, from[1] + Math.cos(a) * l];
+        return [from, mid, [mid[0] + Math.sin(a + b) * l, mid[1] + Math.cos(a + b) * l]];
+      };
+      const limbs = [0, Math.PI].flatMap(p => [
+        limb(hip, Math.sin(t + p) * 0.55, -0.35 - Math.max(0, Math.cos(t + p)) * 0.7, 13),
+        limb(neck, -Math.sin(t + p) * 0.6, 0.5, 10)
+      ]);
+      bones.current.setAttribute('d', [[hip, neck, head], ...limbs].map(l => `M${l.map(p => p.join(' ')).join('L')}`).join(''));
+      [hip, neck, head, ...limbs.flatMap(l => l.slice(1))].forEach(([x, y], i) => {
+        joints.current.children[i].setAttribute('cx', x);
+        joints.current.children[i].setAttribute('cy', y);
+      });
+      if (!still) frame = requestAnimationFrame(pose);
+    };
+    pose(0);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return (
+    <>
+      <path className="ink faint" d="M14 60h116" />
+      <path className="ink" ref={bones} />
+      <g ref={joints}>{Array.from({ length: 11 }, (_, i) => <circle key={i} fill="currentColor" r="2.4" />)}</g>
+    </>
+  );
+};
+
+// A real location among decoys that come and go.
+const hide = keyframes`
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.5; }
+`;
+const ping = keyframes`
+  from { transform: scale(0.4); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
+`;
+const Decoy = styled.circle`
+  fill: currentColor;
+  opacity: 0.4;
+  ${moving} { animation: ${hide} 2.4s ease-in-out infinite backwards; animation-delay: ${({ $i }) => $i * 0.8}s; }
+`;
+const Ping = styled.circle`
+  transform-origin: 72px 32px;
+  ${moving} { animation: ${ping} 2.4s ease-out infinite; }
+`;
+const Privacy = () => (
+  <>
+    {[16, 32, 48].map(y => <path key={y} className="ink faint" d={`M6 ${y}h132`} />)}
+    {[36, 72, 108].map(x => <path key={x} className="ink faint" d={`M${x} 4v56`} />)}
+    <Ping className="ink" cx="72" cy="32" r="14" />
+    <circle fill="currentColor" cx="72" cy="32" r="5" />
+    {[[48, 20], [100, 42], [92, 16]].map(([x, y], i) => <Decoy key={x} $i={i} cx={x} cy={y} r="4" />)}
+  </>
+);
+
 const scenes = {
+  walker: [Walker, '0 0 144 64'],
+  privacy: [Privacy, '0 0 144 64'],
   reading: [Reading, '0 0 120 64'],
   translating: [Translating, '0 0 144 64'],
   route: [Route, '0 0 144 64'],

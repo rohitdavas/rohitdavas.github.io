@@ -2,9 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- links from when the site used #/ addresses -->
+    <script>
+      if (/^#\/(?!\/)/.test(location.hash)) {
+        history.replaceState(null, '', location.hash.slice(1).replace(/^([^?#]*?)\/*(?=$|[?#])/, '$1/'));
+      }
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06090f" />
     <meta
       name="description"
       content="Rohit Kumar, AI Engineer building vision-based AI for markerless motion tracking."
@@ -25,7 +31,7 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <title>Rohit Kumar - Portfolio</title>
+    <title>Rohit Kumar · AI Engineer, markerless motion tracking</title>
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0WE9752CD"></script>

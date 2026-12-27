@@ -200,7 +200,7 @@ const Home = () => {
                 {length} resume
               </Pill>
             ))}
-            <Pill as={Link} to="/contact">Contact</Pill>
+            <Pill as={Link} to="/contact/">Contact</Pill>
           </Row>
           <Row>
             {['github', 'linkedin', 'instagram'].map(site => (

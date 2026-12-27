@@ -1,0 +1,15 @@
+{
+  "url": "https://rohitdavas.github.io",
+  "name": "Rohit Kumar",
+  "alternateName": "Rohit Davas",
+  "jobTitle": "AI Engineer",
+  "description": "Rohit Kumar, AI Engineer building vision-based AI for markerless motion tracking. Maker of Lull, a quiet reader, and a local AI book translator.",
+  "image": "/images/rohit-work-compressed.jpg",
+  "ogImage": "/og-image.png",
+  "sameAs": [
+    "https://github.com/rohitdavas",
+    "https://www.linkedin.com/in/rohitdavas/",
+    "https://www.goodreads.com/user/show/147737126-rohit-davas"
+  ],
+  "extraSitemapPaths": ["/lull/", "/ai-book-translator-audiobooks/"]
+}
