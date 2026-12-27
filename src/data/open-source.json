@@ -1,0 +1,111 @@
+{
+  "featured": [
+    {
+      "name": "Lull",
+      "description": "A quiet markdown and EPUB reader that picks up where you left off, with highlighting and read-aloud. No account; your files stay in your browser.",
+      "tags": [
+        "React",
+        "PWA",
+        "Reader"
+      ],
+      "tryUrl": "https://rohitdavas.github.io/lull/",
+      "tryText": "Open Lull",
+      "codeUrl": "https://github.com/rohitdavas/lull",
+      "icon": "📖",
+      "color": "#e0a96d",
+      "blurb": "A quiet reader that remembers your place."
+    },
+    {
+      "name": "AI Book Translator & Audiobooks",
+      "description": "Translate ebooks from 102 languages into English and turn them into audiobooks with open models on your own computer, with a side-by-side reader.",
+      "tags": [
+        "Python",
+        "Local AI",
+        "Text to speech"
+      ],
+      "tryUrl": "https://rohitdavas.github.io/ai-book-translator-audiobooks/reader/",
+      "tryText": "Try the reader",
+      "codeUrl": "https://github.com/rohitdavas/ai-book-translator-audiobooks",
+      "icon": "🎧",
+      "color": "#3498db",
+      "blurb": "102 languages to English, then audiobooks."
+    }
+  ],
+  "more": [
+    {
+      "name": "Vehicle Route Optimisation",
+      "description": "Solving the vehicle routing problem with the OR-Tools routing library.",
+      "tags": [
+        "Python",
+        "OR-Tools"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/Vehicle-Route-Optimisation",
+      "icon": "🚚",
+      "color": "#4caf6e",
+      "blurb": "Vehicle routing with OR-Tools."
+    },
+    {
+      "name": "PRML",
+      "description": "A figure-wise implementation of Pattern Recognition and Machine Learning.",
+      "tags": [
+        "Machine learning",
+        "Jupyter"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/PRML",
+      "icon": "📐",
+      "color": "#a86fd0",
+      "blurb": "Pattern Recognition, figure by figure."
+    },
+    {
+      "name": "Neural Style Transfer",
+      "description": "Implementation based on the paper A Neural Algorithm of Artistic Style.",
+      "tags": [
+        "Deep learning",
+        "Vision"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/Neural-Style-Transfer",
+      "icon": "🎨",
+      "color": "#e8655c",
+      "blurb": "Restyling images with neural networks."
+    },
+    {
+      "name": "GANs on Atari",
+      "description": "Using GANs to generate Atari-like images.",
+      "tags": [
+        "GANs",
+        "Deep learning"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/GANs-On-Atari"
+    },
+    {
+      "name": "SecureMe",
+      "description": "A Qt-based remote home security system.",
+      "tags": [
+        "C++",
+        "Qt"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/SecureMe",
+      "icon": "🛡️",
+      "color": "#d9a520",
+      "blurb": "Qt home security system."
+    },
+    {
+      "name": "PlutoX",
+      "description": "Drone programming under given constraints, for the PlutoX hackathon at Inter IIT Tech Meet 2018.",
+      "tags": [
+        "C++",
+        "Drones"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/PlutoX"
+    },
+    {
+      "name": "Mazex",
+      "description": "A maze-solving bot built during a hackathon at IIT Jammu.",
+      "tags": [
+        "C++",
+        "Robotics"
+      ],
+      "codeUrl": "https://github.com/rohitdavas/Mazex"
+    }
+  ]
+}

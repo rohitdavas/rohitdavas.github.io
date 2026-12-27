@@ -1,10 +1,8 @@
-import { type } from "@testing-library/user-event/dist/type";
-
 export const timelineData = [
   {
     title: "AI Engineer - Captury GmbH | Acquired by DARI Motion",
     date: "July 2021 - Present",
-    description: "4th member to join the startup. Leading the developement of the vision based AI solution for markerless tracking. The products / solutions has been developed by me from scratch inclduing the dataset generation strategies, algorithmic design, thorough experiment tracking and monitoring & anaylsis in production for drifts.",
+    description: "4th member to join the startup. Leading the development of the vision based AI solution for markerless tracking. The products / solutions have been developed by me from scratch including the dataset generation strategies, algorithmic design, thorough experiment tracking and monitoring & analysis in production for drifts.",
     links: [
       {
         url: "https://captury.com/",
@@ -33,7 +31,7 @@ export const timelineData = [
       {
         title: "Full Body Tracking",
         date: "September 2022 - Now",
-        description: "Improved the existing fully body tracking capability with better AI Model and architecture bug fixes.",
+        description: "Improved the existing full body tracking capability with better AI Model and architecture bug fixes.",
         status: "In Production",
         type: "AI",
         video: {

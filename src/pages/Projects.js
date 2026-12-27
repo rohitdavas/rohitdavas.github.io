@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import styled from 'styled-components';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faExternalLinkAlt, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { timelineData } from '../constants/timelineData';
+import OpenSourceProjects from '../components/OpenSourceProjects';
+import openSource from '../data/open-source.json';
 
 const ProjectsContainer = styled.section`
   padding: 2rem 0;
@@ -191,7 +192,12 @@ const Projects = () => {
   return (
     <ProjectsContainer>
       <Content>
-        <Title>Featured Projects</Title>
+        <OpenSourceProjects
+          title="Open Source"
+          projects={[...openSource.featured, ...openSource.more]}
+        />
+
+        <Title>Work &amp; Research Projects</Title>
         
         {/* Tag Filter */}
         <FilterContainer>

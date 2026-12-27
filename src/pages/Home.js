@@ -41,6 +41,9 @@ import {
   FullScreenImage,
   AboutModal
 } from '../styles/HomeStyles';
+import { Link } from 'react-router-dom';
+import HangingProjects from '../components/HangingProjects';
+import openSource from '../data/open-source.json';
 
 /**
  * Creates particle effect configuration
@@ -324,7 +327,7 @@ const Home = () => {
                 <SocialLink href={homeContent.profile.socialLinks.instagram} target="_blank" rel="noopener noreferrer">
                   <i className="fab fa-instagram"></i>
                 </SocialLink>
-                <SocialLink href={`mailto:${homeContent.profile.socialLinks.email}`}>
+                <SocialLink as={Link} to="/contact" aria-label="Contact">
                   <i className="fas fa-envelope"></i>
                 </SocialLink>
               </SocialLinks>
@@ -417,6 +420,10 @@ const Home = () => {
             </EstablishedWork>
           </Column>
         </HomeGrid>
+        <HangingProjects
+          title="Try my projects"
+          projects={[...openSource.featured, ...openSource.more].filter(project => project.icon)}
+        />
       </Container>
       {fullScreenImage && (
         <FullScreenImage onClick={() => setFullScreenImage(null)}>
