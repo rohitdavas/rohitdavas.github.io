@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import Timeline from './pages/Timeline';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Books from './pages/Books';
 import AiBackground from './components/AiBackground';
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/700.css';
@@ -55,6 +56,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/timeline" element={<Timeline />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/books" element={<Books />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>

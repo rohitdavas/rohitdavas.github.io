@@ -156,6 +156,13 @@ const Navbar = ({ toggleTheme, nextTheme }) => {
             Projects
           </NavLink>
           <NavLink 
+            to="/books" 
+            active={location.pathname === '/books'} 
+            onClick={closeMenu}
+          >
+            Books
+          </NavLink>
+          <NavLink 
             to="/contact" 
             active={location.pathname === '/contact'} 
             onClick={closeMenu}
