@@ -13,12 +13,11 @@
       "2-page": "/resume/Rohit_Kumar_Resume_2_page_18082024.pdf"
     },
     "about": [
-      "AI Engineer | Building Vision-Based Solutions for Markerless Motion Tracking | Production focused",
-      "I’m an AI Engineer at a markerless motion tracking company, where I lead the development of cutting-edge, vision-based AI systems. I specialize in creating AI solutions end-to-end — from ideation to production deployment — often as a solo contributor managing the full pipeline. All of my work is focused towards production and usage in Captury's Softwares. Checkout my works at https://captury.com/, where i am one of the core contributor. I'm always open to collaborating on innovative ideas and impactful business opportunities. Let’s build something meaningful with AI.",
-      "My work philosophy centers on deep ownership: designing, developing, and deploying AI solutions from the ground up. I craft custom data generation and collection pipelines, architect algorithms, and rigorously track experiments to ensure robust performance — even in production environments with drift and real-world noise.",
-      "Over the years, I’ve built and shipped multiple tracking systems from scratch, including hand tracking, instrument tracking, and full-body tracking. These systems are now in daily use by our clients, powering real-world applications.",
-      "My technical toolkit includes a wide range of data strategies, with strong expertise in synthetic data generation using diffusion models, as well as 3D simulations powered by Blender.",
-      "Looking forward to hear from you!"
+      "I lead the development of vision-based AI systems at Captury, a markerless motion tracking company, where I am one of the core contributors. I take AI solutions from idea to production, often managing the full pipeline on my own, and what I build is used in Captury’s software.",
+      "My work philosophy centres on deep ownership. I build custom data generation and collection pipelines, design algorithms and track experiments rigorously, so that systems stay robust in production, even with drift and real-world noise.",
+      "Over the years I have built and shipped several tracking systems from scratch, including hand, instrument and full body tracking. Clients now use them every day.",
+      "My toolkit covers a wide range of data strategies, with particular strength in synthetic data from diffusion models and 3D simulation in Blender.",
+      "I’m always open to collaborating on new ideas and business opportunities. Let’s build something meaningful with AI."
     ],
     "hobbies": [
       "Running",
@@ -63,53 +62,38 @@
       "Unity"
     ]
   },
-  "establishedWork": [
+  "work": [
     {
       "title": "Hand tracking",
       "description": "Low-resolution hand tracking, built for production and in daily use.",
-      "status": "In production"
-    },
-    {
-      "title": "Instrument tracking",
-      "description": "Vision-based tracking for guitar and violin, with a Blender rendering pipeline.",
-      "status": "In production"
+      "status": "In production",
+      "image": "https://img.youtube.com/vi/p_7iE6UsSLM/maxresdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=p_7iE6UsSLM"
     },
     {
       "title": "Full body tracking",
       "description": "Better AI model and architecture fixes for existing full body tracking.",
-      "status": "In production"
+      "status": "In production",
+      "image": "https://img.youtube.com/vi/hvf8cn8S0q4/maxresdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=hvf8cn8S0q4"
     },
     {
-      "title": "Publications",
-      "description": "Location privacy with smart data agents, at AINA'21 and IEEE SSCI'20.",
-      "status": "Published"
+      "title": "Instrument tracking",
+      "description": "Vision-based tracking for guitar and violin, with a Blender rendering pipeline.",
+      "status": "In production",
+      "image": "/images/tl-guitar_picture.jpg"
+    }
+  ],
+  "research": [
+    {
+      "title": "Reinforcement Learning based Smart Data Agent for Location Privacy",
+      "venue": "AINA '21",
+      "url": "https://www.springer.com/gp/book/9783030750749"
     },
     {
-      "title": "Lull",
-      "description": "Open source reader for markdown and EPUB that picks up where you left off.",
-      "status": "Open source",
-      "art": "reading",
-      "color": "#e0a96d",
-      "url": "https://rohitdavas.github.io/lull/",
-      "linkText": "Open Lull"
-    },
-    {
-      "title": "AI Book Translator & Audiobooks",
-      "description": "Open source kit: ebooks from 102 languages into English, then into audiobooks, with local AI.",
-      "status": "Open source",
-      "art": "translating",
-      "color": "#3498db",
-      "url": "https://rohitdavas.github.io/ai-book-translator-audiobooks/",
-      "linkText": "Visit the project"
-    },
-    {
-      "title": "Bowline",
-      "description": "Violin practice studio for beginners, with daily sessions, a songbook, a tuner and ear training.",
-      "status": "Live",
-      "art": "violin",
-      "color": "#e59a7a",
-      "url": "https://bowline-ai.netlify.app/",
-      "linkText": "Open Bowline"
+      "title": "Smart Data Agent for Preserving Location Privacy",
+      "venue": "IEEE SSCI '20",
+      "url": "https://ieeexplore.ieee.org/document/9308396"
     }
   ]
 }

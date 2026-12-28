@@ -5,10 +5,10 @@ From the site and Bowline review of 28 Dec 2026.
 ## Portfolio site
 
 - [ ] **Background figures cross the text**, worst on phones (headline and subtitle). Keep them in the margins or fade them behind text (`src/components/AiBackground.js`).
-- [ ] **Show the Captury work** on the home page: the hand and body tracking videos sit only on the Timeline. Add a few numbers (speed, input resolution, accuracy) if your employer agrees.
-- [ ] **Reorder the home page:** intro, things to try, work with video, research, about. Lull, the translator and Bowline now appear twice (Established Work and Try my projects). On phones, Try my projects starts more than four screens down.
+- [ ] **Captury numbers:** the demo videos are on the home page now. Add a few numbers (speed, input resolution, accuracy) if your employer agrees.
+- [x] **Reorder the home page:** intro, things to try, work with video, research, about. Lull, the translator and Bowline now appear twice (Established Work and Try my projects). On phones, Try my projects starts more than four screens down.
 - [ ] **Update the résumés** (August 2024). Add Lull, the translator and Bowline. Check whether ball tracking is still "in progress", here and on the Timeline.
-- [ ] **Tidy the About text** ("Checkout my works", "where i am one", repeated job title).
+- [x] **Tidy the About text** ("Checkout my works", "where i am one", repeated job title).
 - [ ] Consider showing CVIP 2023 reviewing and the KaggleX mentorship (only in the 2-page résumé).
 - [ ] Python documentation link on the Timeline (`doc.captury.com`) timed out on 28 Dec. Check it.
 - [ ] Add Bowline to the GitHub profile README (separate repo).

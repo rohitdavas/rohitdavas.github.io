@@ -5,7 +5,6 @@ import DripText from '../components/DripText';
 import MotionCapture from '../components/MotionCapture';
 import SkillNetwork from '../components/SkillNetwork';
 import HangingProjects from '../components/HangingProjects';
-import ProjectArt from '../components/ProjectArt';
 import { PageShell, Panel, Pill, Tag, reveal, mono } from '../components/ui';
 import homeContent from '../data/home-content.json';
 import openSource from '../data/open-source.json';
@@ -68,12 +67,43 @@ const Status = styled.div`
 
 const Works = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
 `;
 
 const Mentions = styled.p`
   margin-top: 1rem;
+  text-align: center;
+`;
+
+const Media = styled.a`
+  position: relative;
+  display: block;
+  margin-top: 0.6rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  span {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    font: 12px ${mono};
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+  }
+`;
+
+const Papers = styled.ul`
+  list-style: none;
+
+  li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid ${({ theme }) => theme.border}; }
+  small { display: block; font: 12px ${mono}; color: ${({ theme }) => theme.accent}; }
+  a { white-space: nowrap; }
 `;
 
 const sweep = keyframes`
@@ -177,10 +207,11 @@ const About = styled(Section)`
   }
 `;
 
-const projects = [...openSource.featured, ...openSource.more].filter(project => project.icon);
+// Only what a visitor can open and use; code-only projects are listed underneath.
+const projects = openSource.featured;
 
 const Home = () => {
-  const { profile, skills, establishedWork } = homeContent;
+  const { profile, skills, work, research } = homeContent;
   const { socialLinks, resumes } = profile;
   const skillList = useMemo(() => Object.values(skills).flat(), [skills]);
   const projectsRef = useRef(null);
@@ -215,42 +246,55 @@ const Home = () => {
         <MotionCapture skills={skillList} />
       </Hero>
 
-      <Section>
-        <h2>Established Work</h2>
-        <Works>
-          {establishedWork.map((work, i) => (
-            <Work key={work.title}>
-              <small>0{i + 1}</small>
-              {work.art && <ProjectArt art={work.art} color={work.color} />}
-              <h3>{work.title}</h3>
-              <p>{work.description}</p>
-              <Scan />
-              <Tag>{work.status}</Tag>
-              {work.url && <p><a href={work.url} target="_blank" rel="noopener noreferrer">{work.linkText} →</a></p>}
-            </Work>
-          ))}
-        </Works>
-        <Mentions>
-          More open source:{' '}
-          {openSource.more.map((project, i) => (
-            <React.Fragment key={project.name}>
-              {i > 0 && ' · '}
-              <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">{project.name}</a>
-            </React.Fragment>
-          ))}
-        </Mentions>
-      </Section>
-
-      <Section>
-        <h2>Skills, as a network</h2>
-        <Panel>
-          <SkillNetwork skills={skills} />
-        </Panel>
-      </Section>
-
       <div ref={projectsRef}>
         <HangingProjects title="Try my projects" projects={projects} />
       </div>
+      <Mentions>
+        More open source:{' '}
+        {openSource.more.map((project, i) => (
+          <React.Fragment key={project.name}>
+            {i > 0 && ' · '}
+            <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">{project.name}</a>
+          </React.Fragment>
+        ))}
+      </Mentions>
+
+      <Section>
+        <h2>Work</h2>
+        <Works>
+          {work.map(item => (
+            <Work key={item.title}>
+              <h3>{item.title}</h3>
+              {item.videoUrl ? (
+                <Media href={item.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch the ${item.title} demo`}>
+                  <img src={item.image} alt="" loading="lazy" />
+                  <span>▶ Watch demo</span>
+                </Media>
+              ) : (
+                <Media as="div">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                </Media>
+              )}
+              <p>{item.description}</p>
+              <Scan />
+              <Tag>{item.status}</Tag>
+            </Work>
+          ))}
+        </Works>
+        <p><Link to="/timeline/">See the full timeline →</Link></p>
+      </Section>
+
+      <Section>
+        <h2>Research</h2>
+        <Papers>
+          {research.map(paper => (
+            <li key={paper.title}>
+              <span>{paper.title}<small>{paper.venue}</small></span>
+              <a href={paper.url} target="_blank" rel="noopener noreferrer">Read →</a>
+            </li>
+          ))}
+        </Papers>
+      </Section>
 
       <About>
         <div>
@@ -262,6 +306,13 @@ const Home = () => {
           <ul>{profile.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul>
         </div>
       </About>
+
+      <Section>
+        <h2>Skills, as a network</h2>
+        <Panel>
+          <SkillNetwork skills={skills} />
+        </Panel>
+      </Section>
     </PageShell>
   );
 };
