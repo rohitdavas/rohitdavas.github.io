@@ -15,6 +15,16 @@ From the site and Bowline review of 28 Dec 2026.
 
 Search, sharing, analytics and Impressum items are in `growth/PLAN.md` (local, not committed).
 
+## Later: move from react-scripts to Vite
+
+Decided 28 Dec 2026: switch later, not now.
+
+- [ ] **Migrate to Vite.** `react-scripts` is deprecated and holds old packages that `npm audit fix` can't update safely (including the one critical warning left). Until then, don't run `npm start` on shared Wi-Fi.
+  - Move `index.html`, replace the config and `npm` scripts.
+  - Handle `.js` files that contain JSX, and the SVG import of the translator icon.
+  - Keep the output in `build/` so `npm run deploy` and `growth/build.mjs` still work.
+  - Check every page afterwards.
+
 ## Bowline
 
 - [ ] **Link previews:** add a description, share title and share image to `index.html`.
