@@ -228,22 +228,22 @@ const ant = (g, t) => {
 
 // Seconds add up to 80, the length of the whole sitting.
 export const scenes = [
-  { seconds: 8, caption: 'The universe · 93 billion light years that we can see', draw: universe },
-  { seconds: 8, caption: 'One galaxy, the Milky Way · 100,000 light years across', draw: galaxy },
-  { seconds: 8, caption: 'One star and its planets · our solar system', draw: system },
-  { seconds: 5, caption: 'Neptune', draw: world(0.55, ['#9db8ff', '#4a6fd4', '#1d2f70'], bands(['#ffffff10', '#1d2f7055', '#ffffff18', '#1d2f7033'])) },
-  { seconds: 5, caption: 'Uranus', draw: world(0.55, ['#d6f6f4', '#8fcfd3', '#3d7882']) },
-  { seconds: 5, caption: 'Saturn', draw: saturn },
-  { seconds: 5, caption: 'Jupiter · 11 Earths wide', draw: world(0.72, ['#f2e0c4', '#cfa57a', '#7d5a3d'], (g, t, r) => {
+  { seconds: 8, draw: universe },
+  { seconds: 8, draw: galaxy },
+  { seconds: 8, draw: system },
+  { seconds: 5, draw: world(0.55, ['#9db8ff', '#4a6fd4', '#1d2f70'], bands(['#ffffff10', '#1d2f7055', '#ffffff18', '#1d2f7033'])) },
+  { seconds: 5, draw: world(0.55, ['#d6f6f4', '#8fcfd3', '#3d7882']) },
+  { seconds: 5, draw: saturn },
+  { seconds: 5, draw: world(0.72, ['#f2e0c4', '#cfa57a', '#7d5a3d'], (g, t, r) => {
     bands(['#a4704d66', '#efe0c455', '#a4704d88', '#efe0c433', '#a4704d88', '#efe0c455', '#8a5c4066'])(g, t, r);
     disc(g, r * 0.3, r * 0.34, r * 0.14, '#b5533c');
   }) },
-  { seconds: 5, caption: 'Mars', draw: world(0.42, ['#f0a27a', '#c2603f', '#672c20'], spots(12, '#7d382766', 0.2, 51)) },
-  { seconds: 5, caption: 'Mercury', draw: world(0.34, ['#d5cfc8', '#958d84', '#4b463f'], spots(26, '#5d564e88', 0.09, 61)) },
-  { seconds: 5, caption: 'Venus', draw: world(0.55, ['#fbe9bd', '#dfb468', '#8b6530'], spots(10, '#fff3d044', 0.4, 71)) },
-  { seconds: 8, caption: 'Earth · home to everyone you know', draw: earth },
-  { seconds: 7, caption: 'You · under all of this', draw: human },
-  { seconds: 6, caption: 'And an ant, next to you', draw: ant }
+  { seconds: 5, draw: world(0.42, ['#f0a27a', '#c2603f', '#672c20'], spots(12, '#7d382766', 0.2, 51)) },
+  { seconds: 5, draw: world(0.34, ['#d5cfc8', '#958d84', '#4b463f'], spots(26, '#5d564e88', 0.09, 61)) },
+  { seconds: 5, draw: world(0.55, ['#fbe9bd', '#dfb468', '#8b6530'], spots(10, '#fff3d044', 0.4, 71)) },
+  { seconds: 8, draw: earth },
+  { seconds: 7, draw: human },
+  { seconds: 6, draw: ant }
 ];
 
 const FADE = 1.4;
@@ -269,7 +269,7 @@ const paint = (g, scene, t, zoom, alpha) => {
   g.restore();
 };
 
-// Draws the moment `elapsed` seconds into the journey and returns its caption.
+// Draws the moment `elapsed` seconds into the journey.
 // We keep moving inwards: each scene grows, and the next one rises out of its middle.
 export const drawJourney = (canvas, elapsed, still) => {
   let into = Math.max(0, elapsed);
@@ -287,5 +287,4 @@ export const drawJourney = (canvas, elapsed, still) => {
     const k = 1 - left / FADE;
     paint(g, next, elapsed, still ? 1 : 0.35 + 0.65 * k, k);
   }
-  return next && left < FADE / 2 ? next.caption : scene.caption;
 };
