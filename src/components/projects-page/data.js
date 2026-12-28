@@ -28,8 +28,8 @@ const open = { title: 'Open source', meta: 'on GitHub', text: '', links: [], ite
 [...openSource.featured, ...openSource.more].forEach(p => add(open, {
   ...p,
   cluster: openSource.featured.includes(p) ? p.name : 'more',
-  category: 'Open source',
-  links: [...(p.tryUrl ? [{ url: p.tryUrl, text: p.tryText }] : []), { url: p.codeUrl, text: 'View code' }]
+  category: p.category || 'Open source',
+  links: [...(p.tryUrl ? [{ url: p.tryUrl, text: p.tryText }] : []), ...(p.codeUrl ? [{ url: p.codeUrl, text: 'View code' }] : [])]
 }));
 groups.push(open);
 

@@ -1,7 +1,8 @@
 {
   "profile": {
     "name": "Rohit Kumar",
-    "headline": "I teach machines to see movement.",
+    "headline": "I teach machines to see movement and",
+    "headlineDrip": "humans to read.",
     "title": "AI Engineer · markerless motion tracking",
     "images": {
       "front": "/images/rohit-work-compressed.jpg",
@@ -100,6 +101,15 @@
       "color": "#3498db",
       "url": "https://rohitdavas.github.io/ai-book-translator-audiobooks/",
       "linkText": "Visit the project"
+    },
+    {
+      "title": "Bowline",
+      "description": "Violin practice studio for beginners, with daily sessions, a songbook, a tuner and ear training.",
+      "status": "Live",
+      "art": "violin",
+      "color": "#e59a7a",
+      "url": "https://bowline-ai.netlify.app/",
+      "linkText": "Open Bowline"
     }
   ]
 }

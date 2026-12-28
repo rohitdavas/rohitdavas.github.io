@@ -53,7 +53,8 @@ export const cards = [
     title: p.name,
     art: p.art,
     color: p.color,
-    kicker: 'Open source',
+    kicker: p.kicker || 'Open source',
+    live: true, // the card itself gets a button to open it
     blurb: p.description,
     short: p.blurb,
     url: p.tryUrl || p.codeUrl,

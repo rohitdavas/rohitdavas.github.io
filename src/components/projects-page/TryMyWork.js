@@ -51,7 +51,7 @@ const Top = styled.div`
 const Rail = styled.div`
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   align-items: start;
   padding-bottom: 0.75rem;
@@ -196,10 +196,10 @@ const TryMyWork = ({ open, onToggle, onHover, onVisit }) => {
                     })}
                   />
                 )}
-                {card.code && (
+                {card.live && (
                   <>
                     <Pill $solid className="pill" href={card.url} target="_blank" rel="noopener noreferrer">{card.cta} →</Pill>
-                    <a className="code" href={card.code} target="_blank" rel="noopener noreferrer">View code</a>
+                    {card.code && <a className="code" href={card.code} target="_blank" rel="noopener noreferrer">View code</a>}
                   </>
                 )}
                 <More type="button" $color={color} aria-expanded={on} aria-label={`${card.title}: ${card.all}`}>

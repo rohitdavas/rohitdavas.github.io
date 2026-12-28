@@ -1,6 +1,7 @@
 // A small looping illustration of what each project does.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled, { keyframes } from 'styled-components';
+import { ReactComponent as TranslatorIcon } from '../assets/icon-translator.svg';
 
 const Svg = styled.svg`
   display: block;
@@ -24,11 +25,6 @@ const turn = keyframes`
   72% { opacity: 0.5; }
   100% { transform: scaleX(-1); opacity: 0; }
 `;
-const flow = keyframes`
-  from { transform: translateX(0); opacity: 0; }
-  20%, 80% { opacity: 1; }
-  to { transform: translateX(34px); opacity: 0; }
-`;
 const drive = keyframes`
   from { offset-distance: 0%; }
   to { offset-distance: 100%; }
@@ -42,6 +38,11 @@ const paint = keyframes`
 `;
 const scan = keyframes`
   to { transform: rotate(360deg); }
+`;
+
+const bow = keyframes`
+  from { transform: translateX(-16px); }
+  to { transform: translateX(16px); }
 `;
 
 const moving = `@media (prefers-reduced-motion: no-preference)`;
@@ -70,28 +71,19 @@ const Reading = () => (
   </>
 );
 
-// Words in one language travel across and arrive as English, then are read out.
-const words = [['本', 'Book'], ['Livre', 'Book'], ['किताब', 'Book'], ['Buch', 'Book'], ['책', 'Book']];
-const Dot = styled.circle`
-  fill: currentColor;
-  ${moving} { animation: ${flow} 1.2s linear infinite; animation-delay: ${({ $i }) => $i * 0.4}s; animation-fill-mode: backwards; }
+// Pages in many languages become English and then sound. It is its own drawing,
+// so the colours and fonts of the other scenes do not apply to it.
+const TranslatorSvg = styled(TranslatorIcon)`
+  display: block;
+  width: 100%;
+  height: 64px;
 `;
 const Translating = () => {
-  const [index, setIndex] = useState(0);
+  const svg = useRef(null);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = setInterval(() => setIndex(i => (i + 1) % words.length), 2200);
-    return () => clearInterval(timer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) svg.current.pauseAnimations();
   }, []);
-  return (
-    <>
-      <rect className="paper" x="2" y="14" width="46" height="36" rx="6" />
-      <text x="25" y="37">{words[index][0]}</text>
-      {[0, 1, 2].map(i => <Dot key={i} $i={i} cx="54" cy="32" r="2.5" />)}
-      <rect className="paper" x="96" y="14" width="46" height="36" rx="6" />
-      <text x="119" y="37">{words[index][1]}</text>
-    </>
-  );
+  return <TranslatorSvg ref={svg} aria-hidden="true" />;
 };
 
 const Truck = styled.circle`
@@ -208,11 +200,25 @@ const Privacy = () => (
   </>
 );
 
+// A bow drawn back and forth across the strings.
+const Bow = styled.path`
+  ${moving} { animation: ${bow} 1.8s ease-in-out infinite alternate; }
+`;
+const Violin = () => (
+  <>
+    <path className="paper" d="M20 32 C20 12 42 14 50 22 C56 26 60 22 66 20 C84 14 92 22 92 32 C92 42 84 50 66 44 C60 42 56 38 50 42 C42 50 20 52 20 32Z" />
+    <path className="ink" d="M20 32 C20 12 42 14 50 22 C56 26 60 22 66 20 C84 14 92 22 92 32 C92 42 84 50 66 44 C60 42 56 38 50 42 C42 50 20 52 20 32Z" />
+    <path className="ink" d="M92 32 H126 a5 5 0 1 0 -5 -5" />
+    {[29, 32, 35].map(y => <path key={y} className="ink faint" style={{ strokeWidth: 1 }} d={`M32 ${y} H122`} />)}
+    <Bow className="ink" d="M62 4 L78 60" />
+  </>
+);
+
 const scenes = {
+  violin: [Violin, '0 0 144 64'],
   walker: [Walker, '0 0 144 64'],
   privacy: [Privacy, '0 0 144 64'],
   reading: [Reading, '0 0 120 64'],
-  translating: [Translating, '0 0 144 64'],
   route: [Route, '0 0 144 64'],
   fitting: [Fitting, '0 0 144 64'],
   painting: [Painting, '0 0 144 64'],
@@ -220,6 +226,7 @@ const scenes = {
 };
 
 const ProjectArt = ({ art, color }) => {
+  if (art === 'translating') return <Translating />;
   if (!scenes[art]) return null;
   const [Scene, box] = scenes[art];
   return (

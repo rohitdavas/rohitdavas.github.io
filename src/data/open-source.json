@@ -31,6 +31,23 @@
       "color": "#3498db",
       "blurb": "102 languages to English, then audiobooks.",
       "art": "translating"
+    },
+    {
+      "name": "Bowline",
+      "kicker": "Web app",
+      "category": "Web app",
+      "description": "A violin practice studio for beginners: daily practice blocks, a six-month plan, a songbook showing note, string and finger, a tuner and ear training.",
+      "tags": [
+        "React",
+        "Violin",
+        "Local first"
+      ],
+      "tryUrl": "https://bowline-ai.netlify.app/",
+      "tryText": "Open Bowline",
+      "icon": "🎻",
+      "color": "#e59a7a",
+      "blurb": "Learn violin, one daily session at a time.",
+      "art": "violin"
     }
   ],
   "more": [

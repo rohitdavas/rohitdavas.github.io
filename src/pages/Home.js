@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { Link } from 'react-router-dom';
+import DripText from '../components/DripText';
 import MotionCapture from '../components/MotionCapture';
 import SkillNetwork from '../components/SkillNetwork';
 import HangingProjects from '../components/HangingProjects';
@@ -29,9 +30,10 @@ const Hero = styled.section`
   }
 
   h1 {
-    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
     line-height: 1.08;
     letter-spacing: -0.03em;
+    margin-bottom: 0.4em; /* room for the drips */
   }
 
   p {
@@ -188,7 +190,7 @@ const Home = () => {
       <Hero>
         <div>
           <img src={profile.images.front} alt={profile.name} />
-          <h1>{profile.headline}</h1>
+          <h1>{profile.headline} <DripText text={profile.headlineDrip} /></h1>
           <p>{profile.name} · {profile.title}</p>
           <LiveStatus />
           <Row>

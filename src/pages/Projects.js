@@ -110,7 +110,7 @@ const Projects = () => {
           <Eyebrow>projects · motion capture · neural networks</Eyebrow>
           <h1>Things I have built.</h1>
           <Lead>
-            Open source you can try, work that runs in production, and published research.
+            Apps you can try, work that runs in production, and published research.
             Touch a node in the network to trace how they connect.
           </Lead>
           <Stats>
