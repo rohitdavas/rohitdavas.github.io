@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.39abee97.css",
-    "main.js": "/static/js/main.0c867a3f.js",
+    "main.js": "/static/js/main.5c077c8f.js",
     "static/media/jetbrains-mono-latin-600-normal.woff2": "/static/media/jetbrains-mono-latin-600-normal.13424e3895e2030f4090.woff2",
     "static/media/jetbrains-mono-latin-400-normal.woff2": "/static/media/jetbrains-mono-latin-400-normal.a3f3228a435c9e98bf41.woff2",
     "static/media/fraunces-latin-700-normal.woff2": "/static/media/fraunces-latin-700-normal.f23624fe5c201f70b0ab.woff2",
@@ -24,6 +24,7 @@
     "static/media/jetbrains-mono-extra-400-normal.woff2": "/static/media/jetbrains-mono-extra-400-normal.efd30c62de504f5b927b.woff2",
     "static/media/ibm-plex-mono-extra-600-normal.woff2": "/static/media/ibm-plex-mono-extra-600-normal.e49feeca23e06ee3b3f3.woff2",
     "static/media/ibm-plex-mono-cyrillic-ext-600-normal.woff2": "/static/media/ibm-plex-mono-cyrillic-ext-600-normal.4778459257936d585fe7.woff2",
+    "static/media/icon-translator.svg": "/static/media/icon-translator.2cf63d3c482b70f75416bfe46eeaf24f.svg",
     "static/media/jetbrains-mono-latin-ext-600-normal.woff2": "/static/media/jetbrains-mono-latin-ext-600-normal.07861ca8c92a34100807.woff2",
     "static/media/ibm-plex-mono-cyrillic-ext-400-normal.woff2": "/static/media/ibm-plex-mono-cyrillic-ext-400-normal.90cb4927dc7ef7390a0a.woff2",
     "static/media/jetbrains-mono-latin-ext-400-normal.woff2": "/static/media/jetbrains-mono-latin-ext-400-normal.9e6b740c65c61856614e.woff2",
@@ -54,10 +55,10 @@
     "static/media/jetbrains-mono-cyrillic-ext-400-normal.woff2": "/static/media/jetbrains-mono-cyrillic-ext-400-normal.49a502c8f617bcf64473.woff2",
     "static/media/jetbrains-mono-cyrillic-ext-600-normal.woff2": "/static/media/jetbrains-mono-cyrillic-ext-600-normal.2462662af8109c459ae9.woff2",
     "main.39abee97.css.map": "/static/css/main.39abee97.css.map",
-    "main.0c867a3f.js.map": "/static/js/main.0c867a3f.js.map"
+    "main.5c077c8f.js.map": "/static/js/main.5c077c8f.js.map"
   },
   "entrypoints": [
     "static/css/main.39abee97.css",
-    "static/js/main.0c867a3f.js"
+    "static/js/main.5c077c8f.js"
   ]
 }
