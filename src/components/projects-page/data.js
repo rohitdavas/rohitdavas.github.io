@@ -29,7 +29,7 @@ const open = { title: 'Open source', meta: 'on GitHub', text: '', links: [], ite
   ...p,
   cluster: openSource.featured.includes(p) ? p.name : 'more',
   category: p.category || 'Open source',
-  links: [...(p.tryUrl ? [{ url: p.tryUrl, text: p.tryText }] : []), ...(p.codeUrl ? [{ url: p.codeUrl, text: 'View code' }] : [])]
+  links: [...(p.tryUrl ? [{ url: p.tryUrl, text: p.tryText }] : []), ...(p.videosUrl ? [{ url: p.videosUrl, text: '▶ Watch the videos' }] : []), ...(p.codeUrl ? [{ url: p.codeUrl, text: 'View code' }] : [])]
 }));
 groups.push(open);
 

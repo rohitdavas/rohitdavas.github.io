@@ -69,6 +69,7 @@ const WorkPanel = React.forwardRef(({ view, found, onClose, onShow, onVisit }, r
           <div className="actions">
             {card.url && <Pill $solid href={card.url} target="_blank" rel="noopener noreferrer">{card.cta} →</Pill>}
             {card.code && <a href={card.code} target="_blank" rel="noopener noreferrer">View code</a>}
+            {card.videos && <a href={card.videos} target="_blank" rel="noopener noreferrer">Watch videos</a>}
           </div>
           {card.items.length > 1 && (
             <Rows className="list" rows={card.items.map(rowFor)} anchor found={found} onVisit={onVisit} />

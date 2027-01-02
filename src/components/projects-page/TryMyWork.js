@@ -200,6 +200,7 @@ const TryMyWork = ({ open, onToggle, onHover, onVisit }) => {
                   <>
                     <Pill $solid className="pill" href={card.url} target="_blank" rel="noopener noreferrer">{card.cta} →</Pill>
                     {card.code && <a className="code" href={card.code} target="_blank" rel="noopener noreferrer">View code</a>}
+                    {card.videos && <a className="code" href={card.videos} target="_blank" rel="noopener noreferrer">Watch videos</a>}
                   </>
                 )}
                 <More type="button" $color={color} aria-expanded={on} aria-label={`${card.title}: ${card.all}`}>

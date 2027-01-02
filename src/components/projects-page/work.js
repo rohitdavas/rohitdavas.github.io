@@ -60,6 +60,7 @@ export const cards = [
     url: p.tryUrl || p.codeUrl,
     cta: p.tryText || 'View code',
     code: p.codeUrl,
+    videos: p.videosUrl,
     items: inCluster(p.name),
     preview: [],
     all: 'more'
